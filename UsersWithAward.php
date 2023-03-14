@@ -19,7 +19,7 @@
     <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
 </head>
 <body>
-    <div class=" text-secondary fw-bold p-2 ps-0 mb-3 w-50 h3"><?php echo $lvl ?></div>
+    <div class=" text-secondary fw-bold p-2 ps-0 mb-3 w-50 h3">Rewards & Recognition | <?php echo $lvl ?></div>
 
     
     <div class="table-responsive md" style="max-height: 480px;">
@@ -27,10 +27,8 @@
             <thead>
                 <tr>
                    <th>Name</th>
-                   <th>Employee No.</th>
-                   <th>Email</th>
-                   <th>Contact No.</th>
-                   <th>Sex</th>
+                   <th>Title of Award/Recognition</th>
+                   <th>Certificate issue date</th>
                    <th>Action</th>
                 </tr>
 
@@ -43,13 +41,15 @@
                             $qName = "SELECT * FROM profile WHERE email='$email'";
                             $lName = $con->query($qName);
                             $f = $lName->fetch_assoc();
+
+                            $queryInfo = "SELECT * FROM award WHERE email='$email'";
+                            $lInfo = $con->query($queryInfo);
+                            $fetchInfo = $lInfo->fetch_assoc();
                         ?>
                         <tr>
                             <td><?php echo $f['name'] ?></td>
-                            <td><?php echo $f['employeeNo'] ?></td>
-                            <td><?php echo $fetch['email'] ?></td>
-                            <td><?php echo $f['contactNo'] ?></td>
-                            <td><?php echo $f['sex'] ?></td>
+                            <td><?php echo $fetchInfo['title'] ?></td>
+                            <td><?php echo $fetchInfo['date'] ?></td>
                             <td>
                                 <button class='btn btn-primary' value='<?php echo $fetch['email'] ?>' id='viewBtn'>VIEW</button>
                             </td>

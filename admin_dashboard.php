@@ -123,7 +123,7 @@
     <header class="d-flex align-items-center py-2 bg-success text-light" style=" position: absolute; top: 20px; right:40px; padding-inline: 20px;  border-radius: 10px;">
         <!-- <span id='profileIconHeader'> -->
         <span>
-                <i class="fa-solid fa-user fs-4 mt-1"></i>
+                <i><img width="25px" src="https://sdovalenzuelacity.deped.gov.ph/wp-content/uploads/2021/04/New-DO-Logo.png" alt=""></i>
         </span>
         <div class="dropdown">
             <a id="dropdownBtn" class="text-decoration-none dropdown-toggle ps-1" style="color: #f5f5f5" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -163,7 +163,7 @@
                     <ul class="nav nav-pills flex-column mb-auto">
                         <li>
                             <a id="navBtn1" class="nav-link link-light active" href="javascript:window.location.reload(true)">
-                                <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-chart-simple"></i></span>
+                                <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-chart-simple" style="color: #FD9C0D;"></i></span>
                                 Performance Analytics
                             </a>
                         </li>
@@ -175,7 +175,7 @@
                         </li> -->
                         <li id='schoolBtn'>
                             <a id="navBtn2" href="#" class="nav-link link-light">
-                                <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-user-tie"></i></span>
+                                <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-user-tie"style="color: #FD9C0D;"></i></span>
                                 School Head
                             </a>
                             <!-- <ul id='levelBtnDashboard' style='display:none; padding-left: 13px;'>
@@ -185,13 +185,13 @@
                         </li>
                         <li id='manageUserBtn'>
                             <a id='navBtn3' href="#" class="nav-link link-light">
-                                <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-users"></i></span>
+                                <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-users" style="color: #FD9C0D;"></i></span>
                                 Manage Users
                             </a>
                         </li>
                         <li id='announcementBtn'>
                             <a id='navBtn4' href="#" class="nav-link link-light">
-                                <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-bullhorn"></i></span>
+                                <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-bullhorn" style="color: #FD9C0D;"></i></span>
                                 Announcement
                             </a>
                         </li>
@@ -218,14 +218,14 @@
 
             <!-- <div class=" text-secondary fw-bold p-2 ps-0 mb-3 w-25 h3">Dashboard</div> -->
 
-            <div class=" text-secondary fw-bold p-2 ps-0 w-50 h3">Performance Analytics</div>
+            <div class=" text-dark fw-bold p-2 ps-0 w-50 h3">Performance Analytics</div>
             
             <div class="d-flex flex-column py-3 px-5 text-light mt-3" style=" background-color: white; height: 73vh; overflow-y: scroll;">
                 <div class="d-flex gap-5 my-5">
                     <div class="d-flex flex-column w-100">
-                        <div class="text-center text-secondary fw-bold ps-0 mt-3 mb-5 w-100 h5">Number of School Principal / Admin & Users</div>
+                        <div class="text-center text-dark fw-bold ps-0 mt-3 mb-5 w-100 h5">Number of School Principal / Admin & Users</div>
                         <canvas id="pieChart" style="width:100%; width: 420px; max-width:450px"></canvas>
-                        <div class="d-flex justify-content-around mt-4">
+                        <div class="d-flex justify-content-left gap-2 mt-4">
                             <button class='btn btn-primary btn-sm' id="loadSchoolHead" style="background-color: #00aba9; border:none;" id='viewManagerialButtonDashboard'>School Head</button>
                             <button class='btn btn-primary btn-sm' id="loadAdminProfile" value='<?php echo $fetchUserInfo['id'] ?>' style="background-color: #b91d47; border:none;" id='viewSupervisoryButtonDashboard'>System Admin</button>
                             <button class='btn btn-primary btn-sm' id="loadUser" style="background-color: #2b5797; border:none;" id='viewTechnicalButtonDashBoard'>Users</button>
@@ -233,7 +233,7 @@
                     </div>
                     <div class="d-flex flex-column w-100">
 
-                        <div class="text-center text-secondary fw-bold ps-0 mt-3 mb-5 w-100 h5">Number of School Principal with Masters Degree / Doctoral Degree</div>
+                        <div class="text-center text-dark fw-bold ps-0 mt-3 mb-5 w-100 h5">Number of School Principal with Masters Degree / Doctoral Degree</div>
 
                         <canvas id="degreeChart" style="width:100%; width: 420px; max-width:450px"></canvas>
                         <div class="d-flex justify-content-around">
@@ -244,29 +244,29 @@
                 </div>
                 <div class="d-flex gap-5 mt-5">
                     <div class="d-flex flex-column w-100">
-                        <div class="text-center text-secondary fw-bold ps-0 mt-3 mb-5 w-100 h5">Number of School Principal with Training</div>
+                        <div class="text-center text-dark fw-bold ps-0 mt-3 mb-5 w-100 h5">Number of School Principal with Training</div>
                         <canvas id="trainingChart" style="width:100%; width: 420px; max-width:450px"></canvas>
                         <div class="d-flex justify-content-around mt-4">
-                            <button class='btn btn-primary btn-sm' style="background-color: #e8c3b9; border:none;" value='Managerial' id='viewManagerialButtonDashboard'>Managerial</button>
+                            <button class='btn btn-primary btn-sm' style="background-color: #FD9C0D; border:none;" value='Managerial' id='viewManagerialButtonDashboard'>Managerial</button>
                             <button class='btn btn-primary btn-sm' style="background-color: #1e7145; border:none;" value='Supervisory' id='viewSupervisoryButtonDashboard'>Supervisory</button>
                             <button class='btn btn-primary btn-sm' style="background-color: #2b5797; border:none;" value='Technical' id='viewTechnicalButtonDashBoard'>Technical</button>
                         </div>
                     </div>
                     <div class="d-flex flex-column w-100">
-                        <div class="text-center text-secondary fw-bold ps-0 mt-3 mb-5 w-100 h5">Number of School Principal with Rewards and Recognitions</div>
+                        <div class="text-center text-dark fw-bold ps-0 mt-3 mb-5 w-100 h5">Number of School Principal with Rewards and Recognitions</div>
                         <canvas id="RaRChart" style="width:100%; width: 420px; max-width:450px"></canvas>
-                        <div class="d-flex justify-content-around mt-4">
+                        <div class="d-flex justify-content-end gap-2 mt-4">
 
                             <button class='btn btn-primary btn-sm' style="background-color: #00aba9; border:none" id='viewAllInternationalBtn' value='International'>International</button>
                             <button class='btn btn-primary btn-sm' style="background-color: #2b5797; border:none" id='viewAllNationalBtn' value='National'>National</button>
-                            <button class='btn btn-primary btn-sm' style="background-color: #e8c3b9; border:none" id='viewAllRegionalBtn' value='Region'>Regional</button>
+                            <button class='btn btn-primary btn-sm' style="background-color: #FD9C0D; border:none" id='viewAllRegionalBtn' value='Region'>Regional</button>
                             <button class='btn btn-primary btn-sm' style="background-color: #1e7145; border:none" id='viewAllDivisionBtn' value='Division'>Division</button>
                             <button class='btn btn-primary btn-sm' style="background-color: #87194c; border:none" id='viewAllSchoolBtn' value='School'>School</button>
                         </div>
                     </div>
                 </div>
                 
-                <div class="text-center text-secondary fw-bold ps-0 w-100 h5 mb-3" style="margin-top: 150px">Number of School Principal with Civil Service Eligibility Ratings</div>
+                <div class="text-center text-dark fw-bold ps-0 w-100 h5 mb-3" style="margin-top: 150px">Number of School Principal with Civil Service Eligibility Ratings</div>
                 <!-- <div style="margin-top: -30px;">
                     <button class='btn btn-primary' id='subProfessionalDashBoardButton'>SUB-PROFESSIONAL</button>
                     <button class='btn btn-primary' id='professionalDashBoardBtn'>PROFESSIONAL</button>
@@ -802,14 +802,14 @@
 
     <!-- MODALS ADD SCHOOL -->
     <div class="modal fade" id="addSchool" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
             <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel">Add School Head</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <div class="form-floating mb-3">
+                <!-- <div class="form-floating mb-3">
                     <input type="text" class="form-control" id="inputName" placeholder="Name">
                     <label for="floatingInput">Name</label>
                 </div>
@@ -845,10 +845,6 @@
                     <input type="text" class="form-control" id="inputEmail" placeholder="Name">
                     <label for="floatingInput">Deped Email</label>
                 </div>
-                <!-- <div class="form-floating mb-3">
-                    <input type="text" class="form-control" id="inputSchoolProfileLvl" placeholder="Name">
-                    <label for="floatingInput">School</label>
-                </div> -->
                 <label class='ps-1'>School Level</label>
                 <select id="inputSchoolProfileLvl" class="form-select mb-3" aria-label="Default select example">
                     <option value="High School">High School</option>
@@ -885,7 +881,152 @@
                 <div class="form-floating mb-3">
                     <input type="text" class="form-control" id="inputComplaints" placeholder="Name">
                     <label for="floatingInput">Complaints</label>
+                </div> -->
+
+
+
+
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Employee No.</span>
+                    <input type="text" class="form-control" id="inputEmployeeNo" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
                 </div>
+
+                <div class="d-flex">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Fullname</span>
+                        <input type="text" class="form-control" id="inputName" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                    </div>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Date of Birth</span>
+                        <input type="date" class="form-control" id="inputBirthDay" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                    </div>
+                </div>
+
+                <!-- <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="inputBirthDayEdited" placeholder="Name" value="<?php echo $fetchUserInfo['bday'] ?>">
+                    <label for="floatingInput">Date of Birth</label>
+                </div> -->
+                <div class="d-flex">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Place of Birth</span>
+                        <input type="text" class="form-control" id="inputPlaceOfBirth" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                    </div>
+                    <div class="input-group mb-3">
+                        <label class="input-group-text" for="">Citizenship</label>
+                        <select class="form-select" id="inputCitizen">
+                            <option value="filipino">Filipino</option>
+                            <option value="dual_citizenship">Dual Citizenship</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-flex">
+                    <div class="input-group mb-3">
+                    <label class="input-group-text" for="inputSexEdited">Sex</label>
+                        <select class="form-select" id="inputSex">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="input-group mb-3">
+                    <label class="input-group-text" for="">Civil Status</label>
+                        <select class="form-select" id="inputCivilStatus">
+                            <option value="single">Single</option>
+                            <option value="married">Married</option>
+                            <option value="separated">Separated</option>
+                            <option value="widowed">Widowed</option>
+                            <option value="others">others</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="inputAddressEdited" placeholder="Name" value="<?php echo $fetchUserInfo['address'] ?>">
+                    <label for="floatingInput">Residential Address</label>
+                </div> -->
+
+                <div class="d-flex">
+                    <div class="input-group mb-3 w-75">
+                        <span class="input-group-text">Residential Address</span>
+                        <input type="text" class="form-control" id="inputAddress" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                    </div>
+                    <div class="input-group mb-3 w-25">
+                        <span class="input-group-text">Zip Code</span>
+                        <input type="text" class="form-control" style="" id="inputZipcode" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                    </div>
+
+                </div>
+
+                <!-- <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="inputEmailEdited" placeholder="Name" value="<?php echo $fetchUserInfo['email'] ?>">
+                    <label for="floatingInput">Deped Email</label>
+                </div> -->
+
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Deped Email</span>
+                    <input type="text" class="form-control" id="inputEmail" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                </div>
+
+                <!-- <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="inputContactEdited" placeholder="Name" value="<?php echo $fetchUserInfo['contactNo'] ?>">
+                    <label for="floatingInput">Contact No.</label>
+                </div> -->
+
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Contact No.</span>
+                    <input type="text" class="form-control" id="inputContact" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                </div>
+                <!-- <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="inputSexEdited" placeholder="Name" value="<?php echo $fetchUserInfo['sex'] ?>">
+                    <label for="floatingInput">Sex</label>
+                </div> -->
+
+                
+
+                
+
+
+                <!-- <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="inputYearAsSchoolHeadEdited" placeholder="Name" value="<?php echo $fetchUserInfo['yearAsSchoolHead'] ?>">
+                    <label for="floatingInput">Year as Schoolhead</label>
+                </div> -->
+
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Year as Schoolhead</span>
+                    <input type="text" class="form-control" id="inputYearAsSchoolHead" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                </div>
+
+                <!-- <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="inputDurationYearEdited" placeholder="Name" value="<?php echo $fetchUserInfo['duration'] ?>">
+                    <label for="floatingInput">Duration year of stay</label>
+                </div> -->
+
+                <?php if($_SESSION['status'] == 'Admin'){ ?>
+                    <div class="d-flex">
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">Learner Performance</span>
+                            <input type="text" class="form-control" id="inputLearningPerformance" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">Teacher Performance</span>
+                            <input type="text" class="form-control" id="inputTeacherPerformance" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">Financial Management</span>
+                            <input type="text" class="form-control" id="inputFinancialMng" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">Duration year of stay</span>
+                            <input type="text" class="form-control" id="inputDurationYear" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+                    </div>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Complaints</span>
+                        <input type="text" class="form-control" id="inputComplaints" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                    </div>
+                <?php } ?>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -4679,7 +4820,7 @@
         // "#b91d47",
         "#00aba9",
         "#2b5797",
-        "#e8c3b9",
+        "#FD9C0D",
         "#1e7145",
         "#87194c",
         ];
@@ -4730,7 +4871,7 @@
         var xValues = ["Managerial (<?php echo $managerial ?>)", "Supervisory (<?php echo $Supervisory ?>)", "Technical (<?php echo $Technical ?>)"];
         var yValues = [ <?php echo $managerial ?>, <?php echo $Supervisory ?>, <?php echo $Technical ?>];
         var barColors = [
-        "#e8c3b9",
+        "#FD9C0D",
         "#1e7145",
         "#2b5797",
         ];
