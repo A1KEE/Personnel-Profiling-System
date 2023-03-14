@@ -62,6 +62,8 @@
 <body style="background: url(https://cdn.pixabay.com/photo/2017/07/01/19/48/background-2462431_960_720.jpg) no-repeat; background-size: cover; background-color: #e5e5e5; background-blend-mode: overlay;">
     <h2 class="text-secondary fw-bold mb-3">Profile <?php if($_SESSION['status'] == 'Admin') echo "| ".$info['name'] ?></h2>
 
+    <button class='btn btn-primary mb-4' id="export-btn">Download Profile</button>
+
         <!-- get email profile -->
         <input type="hidden" value='<?php echo $info['email'] ?>' id='profileUserEmail'>
         <!--  -->
@@ -278,6 +280,189 @@
     </div>
 
 <!-- MDB -->
+
+<table id="my-table" style='transform: scale(0)'>
+    <?php
+        $getPersonalInfo = "SELECT * FROM profile WHERE email='$emailNew'";
+        $lPersonalInfo = $con->query($getPersonalInfo);
+        $fPersonalInfo = $lPersonalInfo->fetch_assoc();
+    ?>
+  <thead>
+    <tr>
+        <th>PERSONAL INFO</th>
+    </tr>
+    <tr>
+      <th>Name</th>
+      <th>Birth Day</th>
+      <th>Address</th>
+      <th>Citizenship</th>
+      <th>Place Of Birth</th>
+      <th>Civil Status</th>
+      <th>Zip Code</th>
+      <th>Employee No.</th>
+      <th>Deped Email</th>
+      <th>School Level</th>
+      <th>Contact No.</th>
+      <th>Sex</th>
+      <th>Year as SchoolHead</th>
+      <th>Duration year of stay</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><?php echo $fPersonalInfo['name'] ?></td>
+      <td><?php echo $fPersonalInfo['bday'] ?></td>
+      <td><?php echo $fPersonalInfo['address'] ?></td>
+      <td><?php echo $fPersonalInfo['citizenship'] ?></td>
+      <td><?php echo $fPersonalInfo['placeBirth'] ?></td>
+      <td><?php echo $fPersonalInfo['civil'] ?></td>
+      <td><?php echo $fPersonalInfo['zipcode'] ?></td>
+      <td><?php echo $fPersonalInfo['employeeNo'] ?></td>
+      <td><?php echo $fPersonalInfo['email'] ?></td>
+      <td><?php echo $fPersonalInfo['school'] ?></td>
+      <td><?php echo $fPersonalInfo['contactNo'] ?></td>
+      <td><?php echo $fPersonalInfo['sex'] ?></td>
+      <td><?php echo $fPersonalInfo['yearAsSchoolHead'] ?></td>
+      <td><?php echo $fPersonalInfo['duration'] ?></td>
+    </tr>
+    <tr></tr>
+  </tbody>
+  <thead>
+    <?php
+        $getCivilExcel = "SELECT * FROM civil WHERE email='$emailNew'";
+        $lCivilExcel = $con->query($getCivilExcel);
+        $fCivilExcel = $lCivilExcel->fetch_assoc();
+    ?>
+    <tr>
+        <th>CIVIL SERVICE ELIGIBILITY</th> 
+    </tr>
+    <tr>
+        <th>Career Service/RA 1080(Board/Bar) Under special Laws/CES/CSEE Barangay Eligibility / Driver License</th>
+        <th>Rating (if applicable)</th>
+        <th>Date of examination/Conferment</th>
+        <th>Place of Examination/Conferment</th>
+        <th>Number</th>
+        <th>Validity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <?php if($lCivilExcel->num_rows){ ?>
+        <?php do{ ?>
+            <tr>
+                <td><?php echo $fCivilExcel['careerService'] ?></td>
+                <td><?php echo $fCivilExcel['rating'] ?></td>
+                <td><?php echo $fCivilExcel['dateOfExam'] ?></td>
+                <td><?php echo $fCivilExcel['licenseNumber'] ?></td>
+                <td><?php echo $fCivilExcel['licenseDateOfValidity'] ?></td>
+            </tr>
+        <?php }while($fCivilExcel = $lCivilExcel->fetch_assoc()) ?>
+    <?php } ?>
+    <tr></tr>
+  </tbody>
+  <thead>
+    <?php
+        $getWorkExpExcel = "SELECT * FROM work WHERE email='$emailNew'";
+        $lWorkExpExcel = $con->query($getWorkExpExcel);
+        $fWorkExpExcel = $lWorkExpExcel->fetch_assoc();
+    ?>
+    <tr>
+        <th>WORK EXPERIENCE</th>
+    </tr>
+    <tr>
+        <th>FROM</th>
+        <th>TO</th>
+        <th>POSITION CATEGORY</th>
+        <th>Position Title (Write in full/ Do not abbreviate)</th>
+        <th>Department/Agency/Office/Company (Write in full/ Do not abbreviate)</th>
+        <th>MOTH SALARY</th>
+        <th>SALARY/JOB/PAY GRADE</th>
+        <th>STATUS OF APPOINTMENT</th>
+        <th>GOV'T SERVICE(Y/N)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <?php if($lWorkExpExcel->num_rows){ ?>
+        <?php do{ ?>
+            <tr>
+                <td><?php echo $fWorkExpExcel['dateFrom'] ?></td>
+                <td><?php echo $fWorkExpExcel['dateTo'] ?></td>
+                <td><?php echo $fWorkExpExcel['positionLvl'] ?></td>
+                <td><?php echo $fWorkExpExcel['title'] ?></td>
+                <td><?php echo $fWorkExpExcel['department'] ?></td>
+                <td><?php echo $fWorkExpExcel['monthSalary'] ?></td>
+                <td><?php echo $fWorkExpExcel['salary'] ?></td>
+                <td><?php echo $fWorkExpExcel['statusApointment'] ?></td>
+                <td><?php echo $fWorkExpExcel['govService'] ?></td>
+            </tr>
+        <?php }while($fWorkExpExcel = $lWorkExpExcel->fetch_assoc()) ?>
+    <?php } ?>
+    <tr></tr>
+  </tbody>
+
+  <thead>
+    <?php
+        $getAwardExcel = "SELECT * FROM award WHERE email='$emailNew'";
+        $lAwardExcel = $con->query($getAwardExcel);
+        $fAwardExcel = $lAwardExcel->fetch_assoc();
+    ?>
+    <tr>
+        <th>REWARDS</th>
+    </tr>
+    <tr>
+        <th>TITLE OF AWARD</th>
+        <th>LEVEL OF AWARD</th>
+        <th>CERTIFICATE ISSUE DATE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <?php if($lAwardExcel->num_rows){ ?>
+        <?php do{ ?>
+            <tr>
+                <td><?php echo $fAwardExcel['title'] ?></td>
+                <td><?php echo $fAwardExcel['lvl'] ?></td>
+                <td><?php echo $fAwardExcel['date'] ?></td>
+            </tr>
+        <?php }while($fAwardExcel = $lAwardExcel->fetch_assoc()) ?>
+    <?php } ?>
+    <tr></tr>
+  </tbody>
+
+  <thead>
+    <?php
+        $getLearningExcel = "SELECT * FROM learning WHERE email='$emailNew'";
+        $lLearningExcel = $con->query($getLearningExcel);
+        $fLearningExcel = $lLearningExcel->fetch_assoc();
+    ?>
+    <tr>
+        <th>LEARNING AND DEVELOPMENT</th>
+    </tr>
+    <tr>
+        <th>Title of Learning and Development Intervention/Training Program (Write in full)</th>
+        <th>FROM</th>
+        <th>TO</th>
+        <th>NUMBER OF HOURS</th>
+        <th>Type of LD (Managerial/supervisory/technical/etc)</th>
+        <th>Conducted/Sponsored by (Write in full)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <?php if($lLearningExcel->num_rows){ ?>
+        <?php do{ ?>
+            <tr>
+                <td><?php echo $fLearningExcel['title'] ?></td>
+                <td><?php echo $fLearningExcel['dateFrom'] ?></td>
+                <td><?php echo $fLearningExcel['dateTo'] ?></td>
+                <td><?php echo $fLearningExcel['hours'] ?></td>
+                <td><?php echo $fLearningExcel['typeOfLd'] ?></td>
+                <td><?php echo $fLearningExcel['conducted'] ?></td>
+            </tr>
+        <?php }while($fLearningExcel = $lLearningExcel->fetch_assoc()) ?>
+    <?php } ?>
+    <tr></tr>
+  </tbody>
+
+</table>
+
 
 </body>
 </html>
