@@ -7,6 +7,9 @@
 
     $list = $con->query($q);
     $fetch = $list->fetch_assoc();
+
+    // $q = "SELECT * FROM `learning` WHERE typeOfLd='$learning'";
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -19,7 +22,7 @@
     <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
 </head>
 <body>
-    <div class=" text-secondary fw-bold p-2 ps-0 mb-3 w-50 h3"><?php echo $learning ?></div>
+    <div class=" text-secondary fw-bold p-2 ps-0 mb-3 w-50 h3">Training | <?php echo $learning ?></div>
 
     
     <div class="table-responsive md" style="max-height: 480px;">
@@ -27,10 +30,10 @@
             <thead>
                 <tr>
                    <th>Name</th>
-                   <th>Employee No.</th>
-                   <th>Email</th>
-                   <th>Contact No.</th>
-                   <th>Sex</th>
+                   <th>Title of Learning & Development Intervention</th>
+                   <th colspan="2">Date of Attendance</th>
+                   <th>Number of Hours</th>
+                   <th>Conducted/Sponsored by</th>
                    <th>Action</th>
                 </tr>
 
@@ -43,13 +46,19 @@
                             $qName = "SELECT * FROM profile WHERE email='$email'";
                             $lName = $con->query($qName);
                             $f = $lName->fetch_assoc();
+
+                            $queryInfo = "SELECT * FROM learning WHERE email='$email'";
+                            $lInfo = $con->query($queryInfo);
+                            $fetchInfo = $lInfo->fetch_assoc();
+
                         ?>
                         <tr>
                             <td><?php echo $f['name'] ?></td>
-                            <td><?php echo $f['employeeNo'] ?></td>
-                            <td><?php echo $fetch['email'] ?></td>
-                            <td><?php echo $f['contactNo'] ?></td>
-                            <td><?php echo $f['sex'] ?></td>
+                            <td><?php echo $fetchInfo['title'] ?></td>
+                            <td><?php echo $fetchInfo['dateFrom'] ?></td>
+                            <td><?php echo $fetchInfo['dateTo'] ?></td>
+                            <td><?php echo $fetchInfo['hours'] ?></td>
+                            <td><?php echo $fetchInfo['conducted'] ?></td>
                             <td>
                                 <button class='btn btn-primary' value='<?php echo $fetch['email'] ?>' id='viewBtn'>VIEW</button>
                             </td>

@@ -27,10 +27,10 @@
             <thead>
                 <tr>
                    <th>Name</th>
-                   <th>Employee No.</th>
-                   <th>Email</th>
-                   <th>Contact No.</th>
-                   <th>Sex</th>
+                   <th>Name of School</th>
+                   <th>Basic Education/Degree/Course</th>
+                   <th colspan="2">Period Attendance</th>
+                   <th>Year Graduate</th>
                    <th>Action</th>
                 </tr>
 
@@ -43,13 +43,18 @@
                             $qName = "SELECT * FROM profile WHERE email='$email'";
                             $lName = $con->query($qName);
                             $f = $lName->fetch_assoc();
+
+                            $queryInfo = "SELECT * FROM educationaldegree WHERE email='$email'";
+                            $lInfo = $con->query($queryInfo);
+                            $fetchInfo = $lInfo->fetch_assoc();
                         ?>
                         <tr>
                             <td><?php echo $f['name'] ?></td>
-                            <td><?php echo $f['employeeNo'] ?></td>
-                            <td><?php echo $fetch['email'] ?></td>
-                            <td><?php echo $f['contactNo'] ?></td>
-                            <td><?php echo $f['sex'] ?></td>
+                            <td><?php echo $fetchInfo['nameSchool'] ?></td>
+                            <td><?php echo $fetchInfo['education'] ?></td>
+                            <td><?php echo $fetchInfo['periodFrom'] ?></td>
+                            <td><?php echo $fetchInfo['periodTo'] ?></td>
+                            <td><?php echo $fetchInfo['year'] ?></td>
                             <td>
                                 <button class='btn btn-primary' value='<?php echo $fetch['email'] ?>' id='viewBtn'>VIEW</button>
                             </td>
