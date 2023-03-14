@@ -105,6 +105,8 @@
     <link rel="shortcut icon" href="https://sdovalenzuelacity.deped.gov.ph/wp-content/uploads/2021/04/New-DO-Logo.png" type="image/x-icon">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tableexport.jquery.plugin/tableExport.min.js"></script>
+
     <style>
         body > header > div > ul > li:nth-child(2):hover{
             background-color: #E9ECEF;
@@ -4446,6 +4448,7 @@
                 })
             })
 
+
             $("#viewAllSubProfessionalButton").click(function(){
                 const service =  $(this).val();
                 
@@ -4490,6 +4493,16 @@
                     }
                 })
             })
+            
+            // DOWNLOAD ALL DATA 
+            $('#dashBoardBody').on("click","#export-btn",function() {
+                $('#my-table').tableExport({
+                    type: 'xlsx',
+                    escape: 'false',
+                    fileName: 'my-table'
+                });
+            });
+
 
         })
 
