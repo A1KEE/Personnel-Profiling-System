@@ -53,7 +53,7 @@
                             <td><?php echo $fetchCivil['placeOfExam'] ?></td>
                             <td><?php echo $fetchCivil['licenseDateOfValidity'] ?></td>
                             <td>
-                                <button class='btn btn-primary' value='<?php echo $fetch['email'] ?>' id='viewBtn'>VIEW</button>
+                                <button class='btn btn-success btn-sm' value='<?php echo $fetch['email'] ?>' id='viewBtn'><i class="fa-solid fa-eye"></i></button>
                             </td>
                         </tr>
                     <?php }while($fetch = $list->fetch_assoc()) ?>
