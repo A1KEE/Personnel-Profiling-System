@@ -86,7 +86,9 @@
         <li class="nav-item" role="presentation" id='profileWorkExpBtn'>
             <a class="nav-link" id="ex1-tab-4" data-mdb-toggle="tab" href="#ex1-tabs-4" role="tab" aria-controls="ex1-tabs-4" aria-selected="false">Work Experience</a>
         </li>
-
+        <li class="nav-item" role="presentation" id='profileChangePassBtn'>
+            <a class="nav-link" id="ex1-tab-4" data-mdb-toggle="tab" href="#ex1-tabs-4" role="tab" aria-controls="ex1-tabs-4" aria-selected="false">Change Password</a>
+        </li>
         <?php if($_SESSION['status'] == "Admin"){ ?>
             <li class="nav-item" role="presentation" id='profileAwardExpBtn'>
                 <a class="nav-link" id="ex1-tab-5" data-mdb-toggle="tab" href="#ex1-tabs-5" role="tab" aria-controls="ex1-tabs-5" aria-selected="false">Rewards and Recognition</a>

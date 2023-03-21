@@ -3234,6 +3234,60 @@
                 })
             })
 
+            // change pass
+            $("#dashBoardBody").on("click","#profileChangePassBtn",function(){
+                const email = $("#profileUserEmail").val();
+                
+                $.ajax({
+                    url:"profileInfo/changePass.php",
+                    method:"post",
+                    data:{
+                        id : email
+                    },
+                    success(e){
+                        $("#dashBoardBody").html(e)
+                    }
+                })
+            })
+
+            //Change Password in DB
+            $("#dashBoardBody").on("click","#npassBtn",function(){
+                const newpass = $("#npass").val();
+                const cnewpass = $("#cnpass").val();               
+                const email = $("#userEmailProfile").val();
+                
+               if(newpass && cnewpass){               
+                   if (newpass==cnewpass){
+                    
+                        $.ajax({
+                            url:"profileInfo/changePassDB.php",
+                            method:"post",
+                            data:{
+                                pass : cnewpass,
+                                email : email
+                            },
+                            success(){
+                                $.ajax({
+                                    url:"profileInfo/changePass.php",
+                                    method:"post",
+                                    data:{
+                                        id : email
+                                    },
+                                    success(e){
+                                        $("#dashBoardBody").html(e)
+                                    }
+                                })
+                            }
+                        })
+                   }else{
+                    confirm('Password did not match!')
+                   }
+               }else{
+                confirm('warning')
+               }
+
+               
+            })
         })
 
         function exportToExcel() {
