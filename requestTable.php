@@ -53,8 +53,8 @@
                             <td><?php echo $fetch['source_of_fund'] ?></td>
                             <td><?php echo $fetch['status'] ?></td>
                             <td class="d-flex gap-1 justify-content-center">
-                                <button class='btn btn-info' value='<?php echo $fetch['id'] ?>' id='approveBtn'>APPROVE</button>
-                                <button class='btn btn-info' value='<?php echo $fetch['id'] ?>' id='deleteRequestBtn'>DELETE</button>
+                                <button class='btn btn-info' title="Approve" value='<?php echo $fetch['id'] ?>' id='approveBtn'>APPROVE</button>
+                                <button class='btn btn-info' title="Delete" value='<?php echo $fetch['id'] ?>' id='deleteRequestBtn'>DELETE</button>
                             </td>
                         </tr>
                     <?php }while($fetch = $list->fetch_assoc()) ?>
