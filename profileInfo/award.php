@@ -63,41 +63,43 @@
 
     <button class="btn btn-primary my-3" data-bs-toggle="modal" data-bs-target="#profileAwardModal"><i class="fa-solid fa-plus text-light me-2"></i>Add Rewards and Recognitions</button>
 
-    <table class='table text-center table-striped bg-light' style="font-size: 14px;">
-        <thead>
-            <tr>
-                <th>Title of Award</th>
-                <th>Level of award</th>
-                <th>Certificate issue date</th>
-                <th>Files</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php if($list->num_rows){ ?>
-                <?php do{ ?>
-                    <tr>
-                        <td><?php echo $info['title'] ?></td>
-                        <td><?php echo $info['lvl'] ?></td>
-                        <td><?php echo $info['date'] ?></td>
-                        <td>
-                            <button class='btn btn-info btn-sm' data-bs-toggle="modal" data-bs-target="#viewFileRewardAndRecognition" value='<?php echo $info['id'] ?>' id='viewFileButtonNew'><i class="fa-regular fa-folder-open text-light"></i></button>
-                        </td>
-                        <td>
-                            <div>
-                                <button class='btn btn-info btn-sm' data-bs-toggle="modal" data-bs-target="#profileAwardModalEdit" value='<?php echo $info['id'] ?>' id='profileAwardEditButtonModal'><i class="fa-solid fa-pen text-light"></i></button>
-                                <button value='<?php echo $info['id'] ?>' class='btn btn-danger btn-sm' id='profileAwardDeleteButton'><i class="fa-solid fa-trash"></i></button>
-                            </div>
-                        </td>
-                    </tr>
-                <?php }while($info = $list->fetch_assoc()) ?>
-            <?php }else{ ?>
+    <div style="max-height: 58vh; overflow-y: scroll">
+        <table class='table text-center table-striped bg-light' style="font-size: 14px;">
+            <thead>
                 <tr>
-                    <td colspan='7'>No data</td>
+                    <th>Title of Award</th>
+                    <th>Level of award</th>
+                    <th>Certificate issue date</th>
+                    <th>Files</th>
+                    <th>Action</th>
                 </tr>
-            <?php } ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                <?php if($list->num_rows){ ?>
+                    <?php do{ ?>
+                        <tr>
+                            <td><?php echo $info['title'] ?></td>
+                            <td><?php echo $info['lvl'] ?></td>
+                            <td><?php echo $info['date'] ?></td>
+                            <td>
+                                <button class='btn btn-info btn-sm' data-bs-toggle="modal" data-bs-target="#viewFileRewardAndRecognition" value='<?php echo $info['id'] ?>' id='viewFileButtonNew'><i class="fa-regular fa-folder-open text-light"></i></button>
+                            </td>
+                            <td>
+                                <div>
+                                    <button class='btn btn-info btn-sm' data-bs-toggle="modal" data-bs-target="#profileAwardModalEdit" value='<?php echo $info['id'] ?>' id='profileAwardEditButtonModal'><i class="fa-solid fa-pen text-light"></i></button>
+                                    <button value='<?php echo $info['id'] ?>' class='btn btn-danger btn-sm' id='profileAwardDeleteButton'><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php }while($info = $list->fetch_assoc()) ?>
+                <?php }else{ ?>
+                    <tr>
+                        <td colspan='7'>No data</td>
+                    </tr>
+                <?php } ?>
+            </tbody>
+        </table>
+    </div>
 
 </body>
 </html>
