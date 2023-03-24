@@ -55,6 +55,12 @@
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css">
     <link rel="stylesheet" href="css/index.css">
     <title>Login</title>
+
+    <style>
+        .forgetPass:hover{
+            opacity: 0.7;
+        }
+    </style>
 </head>
 <body style="background: url(img/bannerweb.png) no-repeat; background-size: cover; background-position: center; height: 100vh">
     <!-- <form method='post'>
@@ -80,7 +86,9 @@
                 </div>
             </div>
             <!-- <hr style="width: 34vmax; margin-left: -86px; opacity: 0.2;"> -->
-            <button type="submit" name="loginBtn" class="btn btn-primary btn-lg mt-4 d-block mx-auto w-75 px-4">LOG IN</button>
+            <button type="submit" name="loginBtn" class="btn btn-primary btn-lg my-4 d-block mx-auto w-75 px-4">LOG IN</button>
+
+            <a href="forget_password.php" class="d-block text-center forgetPass text-light text-decoration-none">Forget Password?</a>
           </form>
     </div>
     <?php include 'footer.php'?>
