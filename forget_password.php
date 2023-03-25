@@ -28,24 +28,43 @@
                 <p class="mb-2">Enter your registered email to reset the password
                 </p>
               </div>
-              <form>
+
+              <form action='sendEmail.php' method='post'>
                 <div class="mb-3">
                   <label for="email" class="form-label">Email</label>
-                  <input type="email" id="email" class="form-control" name="email" placeholder="Enter Your Email"
-                    required="">
+                  <input type="email" id="email" class="form-control" name="email" placeholder="Enter Your Email" required>
+                  <input type="hidden" name='newPass' id='randomPass'>
                 </div>
                 <div class="mb-3 d-grid">
-                  <button type="submit" class="btn btn-primary">
-                    Reset Password
-                  </button>
+                  <button type="submit" class="btn btn-primary" name='send'>Reset Password</button>
                 </div>
                 <span>Don't have an account? <a href="index.php">sign in</a></span>
               </form>
+              
             </div>
           </div>
         </div>
       </div>
     </div>
+
+    <script>
+
+      const pass = document.querySelector("#randomPass")
+
+      function generateRandomPassword() {
+        const charset = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        let password = "";
+        for (let i = 0; i < 10; i++) {
+          const randomIndex = Math.floor(Math.random() * charset.length);
+          password += charset[randomIndex];
+        }
+        return password;
+      }
+
+      pass.value = generateRandomPassword();
+
+
+    </script>
   </body>
 
 </html>
