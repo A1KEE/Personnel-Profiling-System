@@ -15,7 +15,9 @@
 </head>
 <body>
     <div class=" text-secondary fw-bold p-2 ps-0 mb-3 w-25 h3">Manage Users</div>
-
+    <div class="d-flex gap-3">
+            <button id='excelBtn' class='btn btn-success '><i class="fa-solid fa-file-arrow-down pe-2"></i>Download Excel</button>
+    </div>
     <div class="d-flex align-items-center justify-content-between mb-3 mt-4 position-relative">
         
         

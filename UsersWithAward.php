@@ -20,8 +20,9 @@
 </head>
 <body>
     <div class=" text-secondary fw-bold p-2 ps-0 mb-3 w-50 h3">Rewards & Recognition | <?php echo $lvl ?></div>
-
-    
+    <div class="d-flex gap-3">
+            <button id='excelBtn' class='btn btn-success '><i class="fa-solid fa-file-arrow-down pe-2"></i>Download Excel</button>
+    </div>    
     <div class="table-responsive md" style="max-height: 480px;">
         <table id='tableToXLS' class='table text-center table-striped'>
             <thead>
