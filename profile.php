@@ -62,8 +62,6 @@
 <body style="background: url(https://cdn.pixabay.com/photo/2017/07/01/19/48/background-2462431_960_720.jpg) no-repeat; background-size: cover; background-color: #e5e5e5; background-blend-mode: overlay;">
     <h2 class="text-secondary fw-bold mb-3">Profile <?php if($_SESSION['status'] == 'Admin') echo "| ".$info['name'] ?></h2>
 
-    <button class='btn btn-primary mb-4' id="export-btn">Download Profile</button>
-
         <!-- get email profile -->
         <input type="hidden" value='<?php echo $info['email'] ?>' id='profileUserEmail'>
         <!--  -->
@@ -86,9 +84,9 @@
         <li class="nav-item" role="presentation" id='profileWorkExpBtn'>
             <a class="nav-link" id="ex1-tab-4" data-mdb-toggle="tab" href="#ex1-tabs-4" role="tab" aria-controls="ex1-tabs-4" aria-selected="false">Work Experience</a>
         </li>
-        <li class="nav-item" role="presentation" id='profileChangePassBtn'>
+        <!-- <li class="nav-item" role="presentation" id='profileChangePassBtn'>
             <a class="nav-link" id="ex1-tab-4" data-mdb-toggle="tab" href="#ex1-tabs-4" role="tab" aria-controls="ex1-tabs-4" aria-selected="false">Change Password</a>
-        </li>
+        </li> -->
         <?php if($_SESSION['status'] == "Admin"){ ?>
             <li class="nav-item" role="presentation" id='profileAwardExpBtn'>
                 <a class="nav-link" id="ex1-tab-5" data-mdb-toggle="tab" href="#ex1-tabs-5" role="tab" aria-controls="ex1-tabs-5" aria-selected="false">Rewards and Recognition</a>
@@ -104,7 +102,7 @@
         <div class="tab-pane fade show active" id="ex1-tabs-1" role="tabpanel" aria-labelledby="ex1-tab-1">
         
         <!-- Personal info -->
-        <div class="wrapper d-flex align-items-center gap-5 px-3 position-relative" style=" padding-block: 20px 10px; background-color: #e2f8fb">
+        <div class="wrapper d-flex ps-5 align-items-center gap-5 px-3 position-relative" style=" padding-block: 20px 10px; background-color: #e2f8fb">
         
         <!-- <div class="profile-container">
             <p class="profile-title">Change Profile</p>
@@ -131,142 +129,142 @@
                     </div>
                 </div>
                 <div class="text-center">
-                    <div class="text-dark fw-bold fs-3"><?php echo $info['name'] ?></div>
+                    <div class="text-dark fw-bold fs-4"><?php echo $info['name'] ?></div>
                     <div class="text-primary "><a href="https://mail.google.com"><?php echo $info['email'] ?></a></div>
                     <span>Employee no.: </span><span class="text-dark fw-bold"><?php echo $info['employeeNo'] ?></span>
                 </div>
             </div>
             <!-- <div class="divider"></div> -->
-            <div class="card mb-3 w-75" style="max-height: 490px; overflow-y: scroll;">
-                <div class="card-body">
-                <div class="d-flex gap-2">
-                        <!-- <div class="col-sm-1"><h6 class="mb-0">Employee no.</h6></div>
-                        <div class="col-sm-1 text-secondary">01</div> -->
-                        <!-- <h6 class="mb-0">Employee no.</h6>
-                        <span class="text-secondary"><?php echo $info['employeeNo'] ?></span> -->
-                    </div>
-                    <!-- <hr> -->
-                    <div class="d-flex gap-4">
-                        <!-- <div class="d-flex align-items-center gap-2">
-                            <h6 class="mb-0 col-15">Fullname:</h6>
-                            <span class="text-secondary"><?php echo $info['name'] ?></span>
-                        </div> -->
-                        <!-- <span style="border-right: 2px solid lightgrey"></span> -->
-                        <div class="d-flex align-items-center gap-2">
-                            <h6 class="mb-0">Date of Birth:</h6>
-                            <span class=" text-secondary"><?php echo $info['bday'] ?></span>
+            <div style="max-height: 490px;">
+                <button class='btn btn-primary mb-2 w-25 d-block ms-auto' id="export-btn"><i class="fa-solid fa-file-arrow-down me-2"></i>Download PDS</button>
+                <div class="card mb-3" style="overflow-y: scroll; width: 680px;">
+                    <div class="card-body">
+                    <div class="d-flex gap-2">
+                            <!-- <div class="col-sm-1"><h6 class="mb-0">Employee no.</h6></div>
+                            <div class="col-sm-1 text-secondary">01</div> -->
+                            <!-- <h6 class="mb-0">Employee no.</h6>
+                            <span class="text-secondary"><?php echo $info['employeeNo'] ?></span> -->
                         </div>
-                    </div>
-                    <hr>
-                    <div class="d-flex gap-4">
-                        <div class="d-flex align-items-center gap-2">
-                            <h6 class="mb-0">Place of Birth:</h6>
-                            <span class="text-secondary"><?php echo $info['placeBirth'] ?></span>
-                        </div>
-                        <span style="border-right: 2px solid lightgrey"></span>
-                        <div class="d-flex align-items-center gap-2">
-                            <h6 class="mb-0">Citizenship:</h6>
-                            <span class="col-sm-9 text-secondary"><?php echo $info['citizenship'] ?></span>
-                        </div>
-                    </div>
-                    <hr>
-                    <div class="d-flex gap-4">
-                        <div class="d-flex align-items-center gap-2 pe-5 me-5">
-                            <h6 class="mb-0">Sex:</h6>
-                            <span class="text-secondary"><?php echo $info['sex'] ?></span>
-                        </div>
-                        <span style="border-right: 2px solid lightgrey"></span>
-                        <div class="d-flex align-items-center gap-2 ms-2">
-                            <h6 class="mb-0">Civil Status:</h6>
-                            <span class=" text-secondary"><?php echo $info['civil'] ?></span>
-                        </div>
-                    </div>
-                    <hr>
-                    <div class="d-flex gap-4">
-                        <div class="d-flex align-items-center gap-2">
-                            <h6 class="mb-0">Residential Address:</h6>
-                            <span class="text-secondary"><?php echo $info['address'] ?></span>
-                        </div>
-                        <span style="border-right: 2px solid lightgrey"></span>
-                        <div class="d-flex align-items-center gap-2">
-                            <h6 class="mb-0">Zip Code:</h6>
-                            <span class=" text-secondary"><?php echo $info['zipcode'] ?></span>
-                        </div>
-                    </div>
-                    <hr>
-                    <div class="d-flex gap-4">
-                        <!-- <div class="d-flex gap-2 align-items-center">
-                            <h6 class="mb-0">Deped Email:</h6>
-                            <span class="col-sm-9 text-secondary"><?php echo $info['email'] ?></span>
+                        <!-- <hr> -->
+                        <div class="d-flex gap-4">
+                            <div class="d-flex align-items-center gap-2">
+                                <h6 class="mb-0 col-15">Fullname:</h6>
+                                <span class="text-secondary"><?php echo $info['name'] ?></span>
+                            </div>
+                            <span style="border-right: 2px solid lightgrey"></span>
+                            <div class="d-flex align-items-center gap-2">
+                                <h6 class="mb-0">Date of Birth:</h6>
+                                <span class=" text-secondary"><?php echo $info['bday'] ?></span>
+                            </div>
                         </div>
                         <hr>
-                        <div class="d-flex gap-2">
-                            <h6 class="mb-0">Contact:</h6>
-                            <span class="col-sm-9 text-secondary"><?php echo $info['contactNo'] ?></span>
-                        </div> -->
-
-                        <!-- <div class="d-flex align-items-center gap-2">
-                            <h6 class="mb-0">Deped Email:</h6>
-                            <span class="text-secondary"><?php echo $info['email'] ?></span>
-                        </div> -->
-                        <!-- <span style="border-right: 2px solid lightgrey"></span> -->
-                        <div class="d-flex align-items-center gap-2">
-                            <h6 class="mb-0">Contact:</h6>
-                            <span class=" text-secondary"><?php echo $info['contactNo'] ?></span>
+                        <div class="d-flex gap-4">
+                            <div class="d-flex align-items-center gap-2">
+                                <h6 class="mb-0">Place of Birth:</h6>
+                                <span class="text-secondary"><?php echo $info['placeBirth'] ?></span>
+                            </div>
+                            <span style="border-right: 2px solid lightgrey"></span>
+                            <div class="d-flex align-items-center gap-2">
+                                <h6 class="mb-0">Citizenship:</h6>
+                                <span class="col-sm-9 text-secondary"><?php echo $info['citizenship'] ?></span>
+                            </div>
                         </div>
-                    </div>
-                    <hr>
-                    <div class="d-flex gap-4">
-                        <!-- <div class="row">
-                            <div class="col-sm-3"><h6 class="mb-0">Year as School Head</h6></div>
-                            <div class="col-sm-9 text-secondary"><?php echo $info['yearAsSchoolHead'] ?></div>
+                        <hr>
+                        <div class="d-flex gap-4">
+                            <div class="d-flex align-items-center gap-2 pe-5 me-5">
+                                <h6 class="mb-0">Sex:</h6>
+                                <span class="text-secondary"><?php echo $info['sex'] ?></span>
+                            </div>
+                            <span style="border-right: 2px solid lightgrey"></span>
+                            <div class="d-flex align-items-center gap-2 ms-2">
+                                <h6 class="mb-0">Civil Status:</h6>
+                                <span class=" text-secondary"><?php echo $info['civil'] ?></span>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="d-flex gap-4">
+                            <div class="d-flex align-items-center gap-2">
+                                <h6 class="mb-0">Residential Address:</h6>
+                                <span class="text-secondary"><?php echo $info['address'] ?></span>
+                            </div>
+                            <span style="border-right: 2px solid lightgrey"></span>
+                            <div class="d-flex align-items-center gap-2">
+                                <h6 class="mb-0">Zip Code:</h6>
+                                <span class=" text-secondary"><?php echo $info['zipcode'] ?></span>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="d-flex gap-4">
+                            <!-- <div class="d-flex gap-2 align-items-center">
+                                <h6 class="mb-0">Deped Email:</h6>
+                                <span class="col-sm-9 text-secondary"><?php echo $info['email'] ?></span>
+                            </div>
+                            <hr>
+                            <div class="d-flex gap-2">
+                                <h6 class="mb-0">Contact:</h6>
+                                <span class="col-sm-9 text-secondary"><?php echo $info['contactNo'] ?></span>
+                            </div> -->
+                            <!-- <div class="d-flex align-items-center gap-2">
+                                <h6 class="mb-0">Deped Email:</h6>
+                                <span class="text-secondary"><?php echo $info['email'] ?></span>
+                            </div> -->
+                            <!-- <span style="border-right: 2px solid lightgrey"></span> -->
+                            <div class="d-flex align-items-center gap-2">
+                                <h6 class="mb-0">Contact:</h6>
+                                <span class=" text-secondary"><?php echo $info['contactNo'] ?></span>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="d-flex gap-4">
+                            <!-- <div class="row">
+                                <div class="col-sm-3"><h6 class="mb-0">Year as School Head</h6></div>
+                                <div class="col-sm-9 text-secondary"><?php echo $info['yearAsSchoolHead'] ?></div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-sm-3"><h6 class="mb-0">Duration year of stay</h6></div>
+                                <div class="col-sm-9 text-secondary"><?php echo $info['duration'] ?></div>
+                            </div> -->
+                            <div class="d-flex align-items-center gap-2">
+                                <h6 class="mb-0">Year as School Head:</h6>
+                                <span class="text-secondary"><?php echo $info['yearAsSchoolHead'] ?></span>
+                            </div>
+                            <span style="border-right: 2px solid lightgrey"></span>
+                            <div class="d-flex align-items-center gap-2">
+                                <h6 class="mb-0">Duration year of stay:</h6>
+                                <span class=" text-secondary"><?php echo $info['duration'] ?></span>
+                            </div>
+                        </div>
+                        <hr>
+                        <!--
+                        <div class="row">
+                            <div class="col-sm-3"><h6 class="mb-0">Learners Performance</h6></div>
+                            <div class="col-sm-9 text-secondary"><?php echo $info['learnersPerf'] ?></div>
                         </div>
                         <hr>
                         <div class="row">
-                            <div class="col-sm-3"><h6 class="mb-0">Duration year of stay</h6></div>
-                            <div class="col-sm-9 text-secondary"><?php echo $info['duration'] ?></div>
-                        </div> -->
-
-                        <div class="d-flex align-items-center gap-2">
-                            <h6 class="mb-0">Year as School Head:</h6>
-                            <span class="text-secondary"><?php echo $info['yearAsSchoolHead'] ?></span>
+                            <div class="col-sm-3"><h6 class="mb-0">Teacher Performance</h6></div>
+                            <div class="col-sm-9 text-secondary"><?php echo $info['teacherPerf'] ?></div>
                         </div>
-                        <span style="border-right: 2px solid lightgrey"></span>
-                        <div class="d-flex align-items-center gap-2">
-                            <h6 class="mb-0">Duration year of stay:</h6>
-                            <span class=" text-secondary"><?php echo $info['duration'] ?></span>
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm-3"><h6 class="mb-0">Financial Management</h6></div>
+                            <div class="col-sm-9 text-secondary"><?php echo $info['financialMng'] ?></div>
                         </div>
-                    </div>
-                    <hr>
-                    <!-- 
-                    <div class="row">
-                        <div class="col-sm-3"><h6 class="mb-0">Learners Performance</h6></div>
-                        <div class="col-sm-9 text-secondary"><?php echo $info['learnersPerf'] ?></div>
-                    </div>
-                    <hr>
-                    <div class="row">
-                        <div class="col-sm-3"><h6 class="mb-0">Teacher Performance</h6></div>
-                        <div class="col-sm-9 text-secondary"><?php echo $info['teacherPerf'] ?></div>
-                    </div>
-                    <hr>
-                    <div class="row">
-                        <div class="col-sm-3"><h6 class="mb-0">Financial Management</h6></div>
-                        <div class="col-sm-9 text-secondary"><?php echo $info['financialMng'] ?></div>
-                    </div>
-                    <hr>
-                    <div class="row">
-                        <div class="col-sm-3"><h6 class="mb-0">Complaints</h6></div>
-                        <div class="col-sm-9 text-secondary"><?php echo $info['complaints'] ?></div>
-                    </div>
-    
-                    <hr> -->
-                    <!-- <div class="row">
-                        <div class="col-sm-3"><h6 class="mb-0">Address</h6></div>
-                        <div class="col-sm-9 text-secondary">Bay Area, San Francisco, CA</div>
-                    </div>
-                    <hr> -->
-                    <div class="row">
-                        <div class="col-sm-12"><button type="button" class="btn btn-info d-block mx-auto" data-bs-toggle="modal" data-bs-target="#EditUserProfile" id='editProfileBtnDb' value='<?php echo $info['id'] ?>'>Update Personal Information</button></div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm-3"><h6 class="mb-0">Complaints</h6></div>
+                            <div class="col-sm-9 text-secondary"><?php echo $info['complaints'] ?></div>
+                        </div>
+                        <hr> -->
+                        <!-- <div class="row">
+                            <div class="col-sm-3"><h6 class="mb-0">Address</h6></div>
+                            <div class="col-sm-9 text-secondary">Bay Area, San Francisco, CA</div>
+                        </div>
+                        <hr> -->
+                        <div class="row">
+                            <div class="col-sm-12"><button type="button" class="btn btn-info d-block mx-auto" data-bs-toggle="modal" data-bs-target="#EditUserProfile" id='editProfileBtnDb' value='<?php echo $info['id'] ?>'><i class="fa-solid fa-pen me-2"></i>Edit Personal Information</button></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -283,7 +281,7 @@
 
 <!-- MDB -->
 
-<table id="my-table" style='transform: scale(0)'>
+<table id="my-table" style='position: absolute;left: -1999px;'>
     <?php
         $getPersonalInfo = "SELECT * FROM profile WHERE email='$emailNew'";
         $lPersonalInfo = $con->query($getPersonalInfo);
