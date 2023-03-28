@@ -106,6 +106,8 @@
     <link rel="shortcut icon" href="https://sdovalenzuelacity.deped.gov.ph/wp-content/uploads/2021/04/New-DO-Logo.png" type="image/x-icon">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tableexport.jquery.plugin/tableExport.min.js"></script>
+
     <style>
         .dropdown-menu:hover{
             background-color: #f5f5f5;
@@ -176,13 +178,13 @@
                     <ul class="nav nav-pills flex-column mb-auto">
                         <li>
                             <a id="navBtn1" class="nav-link link-light active" href="javascript:window.location.reload(true)">
-                            <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-chart-simple"></i></span>
+                            <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-chart-simple" style="color: #FD9C0D;"></i></span>
                             Performance Analytics
                             </a>
                         </li>
                         <li id="profileBtn" value='<?php echo $data['id']  ?>'>
                             <a id="navBtn2" href="#" class="nav-link link-light">
-                            <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-user"></i></span>
+                            <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-user" style="color: #FD9C0D;"></i></span>
                             My Profile
                             <!-- <li ><button class="dropdown-item py-2"></button></li> -->
                             </a>
@@ -196,21 +198,21 @@
                         </li> -->
                         <li id="profileLearningAndDevelopmentButton" style="font-size: 15px">
                             <a id="navBtn3" href="#" class="nav-link link-light">
-                            <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-lines-leaning"></i></span>
+                            <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-lines-leaning" style="color: #FD9C0D;"></i></span>
                             Learning & Development
                             <!-- <li ><button class="dropdown-item py-2"></button></li> -->
                             </a>
                         </li>
                         <li id="profileAwardExpBtn" >
                             <a id="navBtn4" href="#" class="nav-link link-light">
-                            <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-award"></i></span>
+                            <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-award" style="color: #FD9C0D;"></i></span>
                             Rewards & Recognition
                             <!-- <li ><button class="dropdown-item py-2"></button></li> -->
                             </a>
                         </li>
                         <li id="announcementBtn">
                             <a id="navBtn5" href="#" class="nav-link link-light">
-                            <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-bullhorn"></i></span>
+                            <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-bullhorn" style="color: #FD9C0D;"></i></span>
                             Announcements
                             <!-- <li ><button class="dropdown-item py-2"></button></li> -->
                             </a>
@@ -242,7 +244,7 @@
                             $fetchSchoolName = $collegeSchool->fetch_assoc();
                         ?>
                         <?php if(!empty($fetchSchoolName['schoolCollege'])){ ?>
-                            <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; max-width: 350px: overflow: hidden;">
+                            <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; height: 230px; overflow: hidden;">
                                 <div class="card-body bg-primary rounded-1">
                                     <!-- Title -->
                                     <h4 class="card-title"><p><i class="fa-solid fa-ranking-star me-2"></i>College Degree</p></h4>
@@ -263,7 +265,7 @@
                         <?php } ?>
                     
                     <?php }else if(!empty($fetchPost['lvl'])){ ?>
-                        <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; max-width: 350px; overflow: hidden;">
+                        <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; height: 230px; overflow: hidden;">
                             <div class="card-body bg-primary rounded-1">
                                 <!-- Title -->
                                 <h4 class="card-title"><p><i class="fa-solid fa-ranking-star me-2"></i>Post Degree</p></h4>
@@ -282,7 +284,7 @@
                             </div>
                         </div>
                     <?php }else if(!empty($fetchMasters['lvl'])){ ?>
-                        <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; max-width: 350px; overflow: hidden;">
+                        <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; height: 230px; overflow: hidden;">
                             <div class="card-body bg-primary rounded-1">
                                 <!-- Title -->
                                 <h4 class="card-title"><p>Master Degree</p></h4>
@@ -303,7 +305,7 @@
                         
                     <?php } ?>
                 
-                    <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; max-width: 350px; overflow: hidden;">
+                    <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; height: 230px; overflow: hidden;">
                       <div class="card-body bg-danger rounded-1">
                           <!-- Title -->
                           <h4 class="card-title"><p>Years As Teaching Personnel</p></h4>
@@ -357,7 +359,7 @@
                         <input type="hidden" id="allDateToAdmin" value='<?php echo $qFetchToAdmin['dateTo'] ?>'>
                     <?php }while($qFetchToAdmin = $qListToAdmin->fetch_assoc()) ?>
 
-                    <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; max-width: 350px; overflow: hidden">
+                    <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; height: 230px; overflow: hidden">
                         <div class="card-body rounded-1" style="background-color: #edb100;">
                             <!-- Title -->
                             <h4 class="card-title"><p>Years As School Administration</p></h4>
@@ -372,7 +374,7 @@
 
                 <div class="d-flex gap-5">
 
-                    <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; max-width: 300px">
+                    <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px;">
                         <div class="card-body bg-success rounded-1">
                             <!-- Title -->
                             <h4 class="card-title fs-5"><p>Rewards and Recognitions</p></h4>
@@ -387,7 +389,7 @@
                         </div>
                         <img class="bg-icons " src="img/icons/awards.svg" alt="card-bg">
                     </div>
-                    <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; max-width: 300px; height: 230px; overflow: hidden;">
+                    <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; height: 230px; overflow: hidden;">
                         <div class="card-body rounded-1" style="background-color: #87194C">
                             <!-- Title -->
                             <h4 class="card-title"><p>Training Hours</p></h4>
@@ -459,7 +461,7 @@
                         </div>
                         <img class="bg-icons " src="img/icons/training.svg" alt="card-bg">
                     </div>
-                    <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; max-width: 350px;">
+                    <div class="card card-dashboard w-75 position-relative" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width: 300px; max-width: 350px; height: 230px; overflow: hidden;">
                         <div class="card-body bg-primary rounded-1">
                             <!-- Title -->
                             <h4 class="card-title"><p>Civil Service Eligibility</p></h4>
@@ -3288,6 +3290,15 @@
 
                
             })
+
+            // DOWNLOAD ALL DATA 
+            $('#dashBoardBody').on("click","#export-btn",function() {
+                $('#my-table').tableExport({
+                    type: 'xlsx',
+                    escape: 'false',
+                    fileName: 'my-table'
+                });
+            });
         })
 
         function exportToExcel() {
