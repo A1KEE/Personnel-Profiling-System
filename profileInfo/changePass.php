@@ -24,7 +24,7 @@
     <title>Document</title>
 </head>
 <body style="background: url(https://cdn.pixabay.com/photo/2017/07/01/19/48/background-2462431_960_720.jpg) no-repeat; background-size: cover; background-color: #e5e5e5; background-blend-mode: overlay;">
-    <h2 class="text-secondary fw-bold mb-3">Profile <?php if($_SESSION['status'] == 'Admin') echo "| ".$info['name'] ?></h2>
+    <!-- <h2 class="text-secondary fw-bold mb-3">Profile <?php if($_SESSION['status'] == 'Admin') echo "| ".$info['name'] ?></h2> -->
 
         <!-- get email profile -->
         <input type="hidden" value='<?php echo $info['email'] ?>' id='profileUserEmail'>
@@ -35,7 +35,7 @@
         <!--  -->
 
         <!-- Tabs navs -->
-    <ul class="nav nav-tabs mb-3" id="ex1" style="font-size: 14px;" role="tablist">
+    <!-- <ul class="nav nav-tabs mb-3" id="ex1" style="font-size: 14px;" role="tablist">
         <li class="nav-item" role="presentation" id='profileProfileButton'>
             <a class="nav-link" id="ex1-tab-1" data-mdb-toggle="tab" href="#ex1-tabs-1" role="tab" aria-controls="ex1-tabs-1" aria-selected="true">Personal Information</a>
         </li>
@@ -59,7 +59,7 @@
                 <a class="nav-link" id="ex1-tab-6" data-mdb-toggle="tab" href="#ex1-tabs-6" role="tab" aria-controls="ex1-tabs-6" aria-selected="false">Learning and Development</a>
             </li>
         <?php } ?>
-    </ul>
+    </ul> -->
 
 
     <div>
@@ -79,7 +79,7 @@
             <span class="input-group-text" id="basic-addon1">Confirm New Password</span>
             <input type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" id="cnpass">
         </div>
-        <button class="btn btn-primary" id="npassBtn" >SAVE</button>
+        <!-- <button class="btn btn-primary" id="npassBtn" >SAVE</button> -->
     </div>
 
 

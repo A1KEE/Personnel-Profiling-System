@@ -154,6 +154,11 @@
                                 <span class="d-flex align-items-center"><i class="fa-solid fa-right-from-bracket text-danger"></i><input type="submit" class="btn btn-sm" name="logoutBtn" value="LOGOUT"></span>
                             </form>
                         </a> -->
+                        <!-- <li class="nav-item" role="presentation" id='profileChangePassBtn'>
+                            <a class="nav-link" id="ex1-tab-4" data-mdb-toggle="tab" href="#ex1-tabs-4" role="tab" aria-controls="ex1-tabs-4" aria-selected="false">Change Password</a>
+                        </li> -->
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#changePassModalUpdate" id='profileChangePassBtn'>Change pass</button>
+                        <br>
                         <a class="ps-2 logout-client text-danger" style="cursor: pointer; text-decoration: none; color: black; padding-right: 35%" data-bs-toggle="modal" data-bs-target="#LogoutModal"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</a>
                     </li>
                 </ul>
@@ -1266,6 +1271,25 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="changePassModalUpdate" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id='changePassModalUpdateBody'>
+        ...
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" id='npassBtn'>Save changes</button>
       </div>
     </div>
   </div>
@@ -3237,8 +3261,8 @@
             })
 
             // change pass
-            $("#dashBoardBody").on("click","#profileChangePassBtn",function(){
-                const email = $("#profileUserEmail").val();
+            $("#profileChangePassBtn").click(function(){
+                const email = $("#userEmailProfile").val();
                 
                 $.ajax({
                     url:"profileInfo/changePass.php",
@@ -3247,13 +3271,13 @@
                         id : email
                     },
                     success(e){
-                        $("#dashBoardBody").html(e)
+                        $("#changePassModalUpdateBody").html(e)
                     }
                 })
             })
 
             //Change Password in DB
-            $("#dashBoardBody").on("click","#npassBtn",function(){
+            $("#npassBtn").click(function(){
                 const newpass = $("#npass").val();
                 const cnewpass = $("#cnpass").val();               
                 const email = $("#userEmailProfile").val();
@@ -3276,7 +3300,7 @@
                                         id : email
                                     },
                                     success(e){
-                                        $("#dashBoardBody").html(e)
+                                        $("#changePassModalUpdateBody").html(e)
                                     }
                                 })
                             }
@@ -3285,7 +3309,7 @@
                     confirm('Password did not match!')
                    }
                }else{
-                confirm('warning')
+                confirm('Please fill up all fields')
                }
 
                
