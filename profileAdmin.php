@@ -60,10 +60,11 @@
     </style>
 </head>
 <body style="background: url(https://cdn.pixabay.com/photo/2017/07/01/19/48/background-2462431_960_720.jpg) no-repeat; background-size: cover; background-color: #e5e5e5; background-blend-mode: overlay;">
-    <h2 class="text-secondary fw-bold mb-5">Profile <?php echo "| ".$info['email'] ?></h2>
-
+    <h2 class="text-secondary fw-bold mb-3">Profile <?php echo "| ".$info['email'] ?></h2>
+    
     <!-- Tabs content -->
     <div class="tab-content 5" id="ex1-content">
+ 
         <div class="tab-pane fade show active" id="ex1-tabs-1" role="tabpanel" aria-labelledby="ex1-tab-1">
         
         <div class="wrapper d-flex align-items-center gap-3 px-3 position-relative" style=" padding-block: 20px 10px; background-color: #e2f8fb">
