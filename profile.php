@@ -136,7 +136,7 @@
             </div>
             <!-- <div class="divider"></div> -->
             <div style="max-height: 490px;">
-                <button class='btn btn-primary mb-2 w-25 d-block ms-auto' id="export-btn"><i class="fa-solid fa-file-arrow-down me-2"></i>Download PDS</button>
+                <button class='btn btn-primary mb-2 w-25 d-block ms-auto' id="export-btn" value='<?php echo $info['name'] ?>'><i class="fa-solid fa-file-arrow-down me-2"></i>Download PDS</button>
                 <div class="card mb-3" style="overflow-y: scroll; width: 680px;">
                     <div class="card-body">
                     <div class="d-flex gap-2">

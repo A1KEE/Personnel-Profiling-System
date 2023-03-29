@@ -4637,10 +4637,12 @@
             
             // DOWNLOAD ALL DATA 
             $('#dashBoardBody').on("click","#export-btn",function() {
+
+                const name = $(this).val();
                 $('#my-table').tableExport({
                     type: 'xlsx',
                     escape: 'false',
-                    fileName: 'my-table'
+                    fileName: name
                 });
             });
 
