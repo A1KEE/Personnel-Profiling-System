@@ -33,7 +33,8 @@
                 <tr>
                    <th>Name</th>
                    <th>Title of Learning & Development Intervention</th>
-                   <th colspan="2">Date of Attendance</th>
+                   <th>From</th>
+                   <th>To</th>
                    <th>Number of Hours</th>
                    <th>Conducted/Sponsored by</th>
                    <th>Action</th>
