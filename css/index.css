@@ -3,7 +3,7 @@ body{
     min-height: 90vh;
     align-items: center;
     justify-content: center;
-    background-color: whitesmoke;
+    background-color: black;
 }
 form{
     width: 76%;
@@ -11,11 +11,13 @@ form{
 }
 .login {
     width: 520px;
-    background-color: linear-gradient;
+    background-color: black;
     box-shadow: 0 0 9px 0 rgba(0, 0, 0, 0.3);
     /* margin: 100px 100px 100px 420px; */
     padding: 40px;
+    border-radius: 20px;    
     /* border: 1px solid red; */
+    /* opacity: 1; */
 }
 .logins {
     /* width: 970px; */
@@ -26,6 +28,9 @@ form{
     /* border: 1px solid rgb(0, 0, 0); */
     padding:60px;
     display:flex;
+    opacity: 0.93;
+    border-radius: 20px;
+    box-shadow: 0px 0px 10px black;
 }
 .logins > div:nth-child(1){
     /* border: 1px solid green; */
@@ -40,3 +45,10 @@ form{
     background-color: #1f4087;
     color: #ffffff;
 }
+/* .bgimg{
+    position: absolute;
+    z-index: -1;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0.7;
+} */

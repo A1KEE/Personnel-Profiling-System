@@ -63,19 +63,20 @@
         }
     </style>
 </head>
-<body>
-<!-- style="background: url(img/bannerweb.png) no-repeat; background-size: cover; background-position: center; height: 100vh" -->
+<body style="background: url(img/valenzuela.png) no-repeat; background-size: cover; background-color: #636060; background-blend-mode: overlay; background-position:center;">
+
     <!-- <form method='post'>
         <input type="text" name='email'>
         <input type="pass" name='pass'>
         <button name='loginBtn'>LOGIN</button>
-    </form> -->
+    </form> --> 
+    <!-- <img src="img/valenzuela.png" class="bgimg" alt=""> -->
 <div class="logins">
     <div style="text-align:center;">
         <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Seal_of_the_Department_of_Education_of_the_Philippines.png" alt="" style="width:200px;">
         <h2 class="text-start mb-5 font-weight-width text-light fs-3" style="width:400px; margin:auto; margin-top:55px;">Welcome to Schools Division Office - Valenzuela Personnel Profiling (PPS) System</h2>
     </div>
-    <div class="login" style="background-color: rgba(0,0,0,0.3)">
+    <div class="login" style="background-color: rgba(0,0,0,0.7)">
     <h1 class="text-center fw-light text-light" style="letter-spacing: 4px; margin-bottom:25px;">LOGIN</h1>
         <form method="post">
             <div class="d-flex">
@@ -95,19 +96,21 @@
             <!-- <hr style="width: 34vmax; margin-left: -86px; opacity: 0.2;"> -->
             <button type="submit" name="loginBtn" class="btn btn-primary btn-lg my-4 d-block mx-auto w-75 px-4">LOGIN</button>
             <div style="position:relative; ">
-                <a href="forget_password.php" class="d-block text-center forgetPass text-light text-decoration-none">Forget Password?</a>                
+                <a href="forget_password.php" class="d-block text-center forgetPass text-light text-decoration-none">Forget Password?</a>    
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Seal_of_the_Department_of_Education_of_the_Philippines.png" alt="" style="width:70px; opacity:0.6; position:absolute; right:-55px; top:-20px; ">            
             </div>    
-            <!-- <div class="container" style="position:relative;">
-                <p class="m-0 text-center text-white mt-3" style="font-size:11px">Copyright &copy; DepEd Valenzuela | Personnel Profiling System <?php echo date('Y'); ?></p>
-                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Seal_of_the_Department_of_Education_of_the_Philippines.png" alt="" style="width:70px; opacity:0.6; position:absolute; right:-55px; top:-20px; ">
-            </div>        -->
+                
             <!-- <div style="text-align:right; ">
                 
             </div>            -->
           </form>
+          
     </div>
+    <!-- <div class="container" style="position:bottom;">
+                <p class="text-center text-white" style="font-size:11px">Copyright &copy; DepEd Valenzuela | Personnel Profiling System <?php echo date('Y'); ?></p>               
+    </div>    -->
 </div>
-    <?php include 'footer.php'?>
+    <!-- <?php include 'footer.php'?> -->
     <!-- <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script> -->
 </body>
 </html>
