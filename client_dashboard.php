@@ -146,21 +146,21 @@
                 <?php echo $fetchUserInfo['email'] ?>
                 </a>
 
-                <ul class="dropdown-menu mt-2">
-                    <!-- <li id="profileBtn" value='<?php echo $fetchUserInfo['id'] ?>' ><button class="dropdown-item py-2">My Profile</button></li> -->
-                    <li>
-                        <!-- <a class="dropdown-item" href="#">
-                            <form action="" method="post">
-                                <span class="d-flex align-items-center"><i class="fa-solid fa-right-from-bracket text-danger"></i><input type="submit" class="btn btn-sm" name="logoutBtn" value="LOGOUT"></span>
-                            </form>
-                        </a> -->
-                        <!-- <li class="nav-item" role="presentation" id='profileChangePassBtn'>
-                            <a class="nav-link" id="ex1-tab-4" data-mdb-toggle="tab" href="#ex1-tabs-4" role="tab" aria-controls="ex1-tabs-4" aria-selected="false">Change Password</a>
-                        </li> -->
-                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#changePassModalUpdate" id='profileChangePassBtn'>Change pass</button>
-                        <br>
-                        <a class="ps-2 logout-client text-danger" style="cursor: pointer; text-decoration: none; color: black; padding-right: 35%" data-bs-toggle="modal" data-bs-target="#LogoutModal"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</a>
-                    </li>
+                <ul class="dropdown-menu mt-1">
+
+                <li id="profileChangePassBtn"><button class="dropdown-item py-2" data-bs-toggle="modal" data-bs-target="#changePassModalUpdate"><i class="fa-solid me-2 fa-lock"></i>Change Password</button></li>
+                <li>
+                    <!-- <a class="dropdown-item" href="#"> -->
+                        <!-- <form action="" method="post">
+                            <span class="d-flex align-items-center"><i class="fa-solid fa-right-from-bracket text-danger"></i><input type="submit" class="btn btn-sm" name="logoutBtn" value="LOGOUT"></span>
+                        </form> -->
+                    <!-- </a> -->
+                    <a class="ps-3 py-2 logout-client text-danger dropdown-item" style="cursor: pointer; text-decoration: none; color: black; padding-right: 35%" data-bs-toggle="modal" data-bs-target="#LogoutModal"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</a>
+                </li>
+
+                    <!-- <li id='profileChangePassBtn'><a class="btn py-2 ps-2 dropdown-item" data-bs-toggle="modal" data-bs-target="#changePassModalUpdate"><i class="fa-solid me-2 fa-lock"></i>Change Password</button></li>
+
+                    <li><a class="ps-2 py-2 logout-client text-danger dropdown-item" style="cursor: pointer; text-decoration: none; color: black; padding-right: 35%" data-bs-toggle="modal" data-bs-target="#LogoutModal"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</a></li> -->
                 </ul>
             </div>
             </div>
@@ -228,6 +228,12 @@
                     
                         </li> -->
                     </ul>
+                    <div class="d-flex gap-3">
+                        <a title="Visit DepEd Website" style="text-decoration: none; opacity: 0.5;" class="text-center text-light" target="_blank" href="https://www.deped.gov.ph/"><img width="28px" src="https://th.bing.com/th/id/R.7550a7df0d093b717d6097aa2e938965?rik=K6hhNyJjGCUuMQ&riu=http%3a%2f%2fdepeddagupan.com%2fwp-content%2fuploads%2f2015%2f07%2fdeped-logo1.png&ehk=k1ApisPi9X2zRvqNjrQqIsYMLRSW%2bkEfGJBrmDP9XpY%3d&risl=&pid=ImgRaw&r=0" alt=""></a>
+                        <a title="Visit SDO Valenzuela Website" style="text-decoration: none; opacity: 0.5;" class="text-center text-light" target="_blank" href="https://sdovalenzuelacity.deped.gov.ph"><i class="fa-solid fa-globe fs-3"></i></a>
+                        <a title="Visit SDO Page" style="text-decoration: none; opacity: 0.5;" class="text-center text-light" target="_blank" href="https://www.facebook.com/sdovaldeped/?_rdc=1&_rdr"><i class="fa-brands fa-facebook fs-3"></i></a>
+                    </div>
+
                 </div>
                 <!-- <ul>
                     <li><a href="javascript:window.location.reload(true)">Dashboard</a></li>
@@ -239,7 +245,7 @@
         <div id='dashBoardBody' class="mx-auto" style="width: 76%; margin-top: 70px;">
             <!-- Ilagay dito ang dashboard -->
             <div class=" text-secondary fw-bold p-2 ps-0 mb-3 w-25 h3">Dashboard</div>
-            <div class="d-flex flex-column py-5 px-5 text-light" style="gap: 40px; background-color: white;">
+            <div class="d-flex flex-column py-5 px-5 text-light" style="gap: 40px; background-color: white; max-height: 73vh;  overflow-y: scroll;">
             
                 <div class="d-flex gap-5">
                     <?php if(empty($fetchSchool['lvl'])){ ?>

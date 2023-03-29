@@ -211,6 +211,11 @@
                             </a>
                         </li> -->
                     </ul>
+                    <div class="d-flex gap-3">
+                        <a title="Visit DepEd Website" style="text-decoration: none; opacity: 0.5;" class="text-center text-light" target="_blank" href="https://www.deped.gov.ph/"><img width="28px" src="https://th.bing.com/th/id/R.7550a7df0d093b717d6097aa2e938965?rik=K6hhNyJjGCUuMQ&riu=http%3a%2f%2fdepeddagupan.com%2fwp-content%2fuploads%2f2015%2f07%2fdeped-logo1.png&ehk=k1ApisPi9X2zRvqNjrQqIsYMLRSW%2bkEfGJBrmDP9XpY%3d&risl=&pid=ImgRaw&r=0" alt=""></a>
+                        <a title="Visit SDO Valenzuela Website" style="text-decoration: none; opacity: 0.5;" class="text-center text-light" target="_blank" href="https://sdovalenzuelacity.deped.gov.ph"><i class="fa-solid fa-globe fs-3"></i></a>
+                        <a title="Visit SDO Page" style="text-decoration: none; opacity: 0.5;" class="text-center text-light" target="_blank" href="https://www.facebook.com/sdovaldeped/?_rdc=1&_rdr"><i class="fa-brands fa-facebook fs-3"></i></a>
+                    </div>
                 </div>
             </nav>
         </div>
