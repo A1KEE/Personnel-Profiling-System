@@ -1,8 +1,9 @@
 <?php
     require "../db.php";
 
-    $query = "SELECT * FROM profile";
-    $list = $con->query($query);
+    $q = "SELECT * FROM `profile` ORDER BY name ASC";
+
+    $list = $con->query($q);
     $fetch = $list->fetch_assoc();
 ?>
 <!DOCTYPE html>
@@ -14,23 +15,56 @@
     <title>Document</title>
 </head>
 <body>
-    <table class='table text-center'>
-        <thead>
-            <tr>
-                <th>User Emails</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php do{ ?>
+    <h1 class="mt-5">Message</h1>
+
+    <div style="height: 73vh; overflow-y: scroll">
+        <table class='table text-center table-striped'>
+            <thead class='bg-primary text-light sticky-top'>
                 <tr>
-                    <td><?php echo $fetch['email'] ?></td>
-                    <td>
-                        <button class='btn btn-info' data-bs-toggle="modal" data-bs-target="#modalMessage" value='<?php echo $fetch['email'] ?>' id='messageBtnView'>Message</button>
-                    </td>
+                    <th>School Head</th>
+                    <th>Employee No.</th>
+                    <th>Deped Email</th>
+                    <th>Contact No.</th>
+                    <th>Action</th>
                 </tr>
-            <?php }while($fetch = $list->fetch_assoc()) ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                <?php if($list->num_rows){ ?>
+                    <?php do{ ?>
+                        <tr>
+                        
+                            <td><?php echo $fetch['name'] ?></td>
+                            <td><?php echo $fetch['employeeNo'] ?></td>
+                            <td><?php echo $fetch['email'] ?></td>
+                            <td><?php echo $fetch['contactNo'] ?></td>
+
+                            <!-- <td><?php echo $fetch['name'] ?></td>
+                            <td><?php echo $fetch['contact_person'] ?></td> -->
+                            <td>
+                                <?php
+                                    $school_head = $fetch['name'];
+                                    $getUnreadMsg = "SELECT * FROM `message` WHERE sender='$school_head' AND msgRead='unread'";
+                                    $lMsg = $con->query($getUnreadMsg);
+
+                                ?>
+                                <button class='btn btn-success' title="Send Message" data-bs-toggle="modal" data-bs-target="#modalMessage" value='<?php echo $fetch['email'] ?>' id='messageBtnView'><i class="fa-solid fa-envelope text-light"></i>
+
+                                    
+                                    <?php 
+
+                                        if($lMsg->num_rows){
+                                            echo $lMsg->num_rows;
+                                        }
+                                    
+                                    ?>     
+                                                          
+                                </button>
+                            </td>
+                        </tr>
+                    <?php }while($fetch = $list->fetch_assoc()) ?>
+                <?php } ?>
+            </tbody>
+        </table>
+    </div>
 </body>
 </html>
