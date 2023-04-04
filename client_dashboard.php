@@ -222,6 +222,13 @@
                             <!-- <li ><button class="dropdown-item py-2"></button></li> -->
                             </a>
                         </li>
+                        <li id="inboxBtn">
+                            <a id="navBtn6" data-bs-toggle="modal" data-bs-target="#modalInbox" href="#" class="nav-link link-light">
+                            <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-message" style="color: #FD9C0D;"></i></span>
+                            Inbox
+                            <!-- <li ><button class="dropdown-item py-2"></button></li> -->
+                            </a>
+                        </li>
                         <!-- <li>
 
                             <button type="button" class=" btn-sm text-light bg-transparent" style="border: none; padding-right: 130px;" data-bs-toggle="modal" data-bs-target="#fileUplaodsDorModal" id='dorButtonModal' value='<?php echo $fetchUserInfo['school'] ?>'><i class="fa-regular fa-folder-open text-light fs-6 ms-2 me-3"></i>DOR</button>
@@ -1296,6 +1303,25 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary" id='npassBtn'>Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Inbox-->
+<div class="modal fade" id="modalInbox" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Inbox</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id='modalInboxBody'>
+        <!-- Message body -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
       </div>
     </div>
   </div>
@@ -3329,6 +3355,53 @@
                     fileName: 'my-table'
                 });
             });
+
+            // message btn
+            $("#navBtn6").click(function(){
+                const user = $("#userEmailProfile").val()
+
+                $.ajax({
+                    url:"message/message.php",
+                    method: "post",
+                    data:{
+                        user : user
+                    },
+                    success(e){
+                        $("#modalInboxBody").html(e)
+                    }
+                })
+            })
+
+            // Send message btn
+            $("#modalInboxBody").on("click","#sendMsgBtn",function(){
+                const msg = $("#inputMessage").val()
+                const sender = $("#senderEmailMsg").val()
+                
+                $.ajax({
+                    url: "message/sendMsg.php",
+                    method: "post",
+                    data:{
+                        msg : msg,
+                        sender : sender
+                    },
+                    success(){
+                        // $("#modalInboxBody").html(e)
+
+                        // confirm("Send success")
+
+                        $.ajax({
+                            url:"message/message.php",
+                            method: "post",
+                            data:{
+                                user : sender
+                            },
+                            success(e){
+                                $("#modalInboxBody").html(e)
+                            }
+                        })
+                    }
+                })
+            })
         })
 
         function exportToExcel() {
