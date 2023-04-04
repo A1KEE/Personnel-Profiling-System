@@ -197,6 +197,12 @@
                                 Announcement
                             </a>
                         </li>
+                        <li id='messageBtn'>
+                            <a id='navBtn5' href="#" class="nav-link link-light">
+                                <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-message" style="color: #FD9C0D;"></i></span>
+                                Message
+                            </a>
+                        </li>
                         <!-- <li id='requestBtn'>
                             <a id='navBtn4' href="#" class="nav-link link-light">
                                 <span class="bi me-2" width="16" height="16"><i class="fa-solid fa-calendar-plus"></i></span>
@@ -1950,6 +1956,25 @@
       </div>
       <div class="modal-body" id='viewFileLearningModalBody'>
         <!-- View file -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal message -->
+<div class="modal fade" id="modalMessage" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Message</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="modalMessageBody">
+        <!-- message body -->
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -4651,6 +4676,57 @@
                 });
             });
 
+            // Message Btn
+            $("#messageBtn").click(function(){
+
+                $("#dashBoardBody").load("message/messageContainer.php")
+
+            })
+
+            // View message
+            $("#dashBoardBody").on("click","#messageBtnView",function(){
+                const email = $(this).val()
+                
+
+                $.ajax({
+                    url:"message/message.php",
+                    method: "post",
+                    data:{
+                        user : email
+                    },
+                    success(e){
+                        $("#modalMessageBody").html(e)
+                    }
+                })
+            })
+
+            // Send message db
+            $("#modalMessageBody").on("click","#sendMsgBtn",function(){
+                const msg = $("#inputMessage").val()
+                const reciever = $("#senderEmailMsg").val()
+                
+                $.ajax({
+                    url: "message/sendMsgAdmin.php",
+                    method: "post",
+                    data:{
+                        msg : msg,
+                        reciever : reciever
+                    },
+                    success(){
+
+                        $.ajax({
+                            url:"message/message.php",
+                            method: "post",
+                            data:{
+                                user : reciever
+                            },
+                            success(e){
+                                $("#modalMessageBody").html(e)
+                            }
+                        })
+                    }
+                })
+            })
 
         })
 

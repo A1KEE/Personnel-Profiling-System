@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 08, 2023 at 06:33 AM
+-- Generation Time: Apr 04, 2023 at 07:29 AM
 -- Server version: 10.4.24-MariaDB
 -- PHP Version: 8.1.6
 
@@ -56,6 +56,13 @@ CREATE TABLE `award` (
   `pic` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+--
+-- Dumping data for table `award`
+--
+
+INSERT INTO `award` (`id`, `email`, `title`, `lvl`, `date`, `pic`) VALUES
+(58, 'Edithad.baesa@deped.gov.ph', 'Sample', 'International', '2023-03-14', 'uploads/');
+
 -- --------------------------------------------------------
 
 --
@@ -78,10 +85,11 @@ CREATE TABLE `civil` (
 --
 
 INSERT INTO `civil` (`id`, `email`, `careerService`, `rating`, `dateOfExam`, `placeOfExam`, `licenseNumber`, `licenseDateOfValidity`) VALUES
-(12, 'renz@123', '1', '', '', '', 'nums', 'date'),
-(15, 'renz@123', '2', '4', '1', '2', '12', '2029'),
-(34, 'Norlitan.santos@deped.gov.ph', 'RA - 1080 Bar/Board Eligibility', '0', '', '', '', ''),
-(37, 'Edithad.baesa@deped.gov.ph', 'CSC - Sub Professional', '2', '', '', '', '');
+(34, 'Norlitan.santos@deped.gov.ph', 'RA - 1080 Bar/Board Eligibility', '89.34', '', '', '', ''),
+(43, 'Gloriad.morenos@deped.gov.ph', 'CSC - Professional', '90.34', '', '', '', ''),
+(44, 'Jeda.camposano@deped.gov.ph', 'CSC - Sub Professional', '92.78', '', '', '', ''),
+(53, 'Edithad.baesa@deped.gov.ph', 'CSC - Sub Professional', '95.5', '', '', '', ''),
+(54, 'Edithad.baesa@deped.gov.ph', 'CSC - Professional', '89.32', '2023-03-30', '32', '32', '2023-03-13');
 
 -- --------------------------------------------------------
 
@@ -169,7 +177,7 @@ CREATE TABLE `educationalbg` (
 --
 
 INSERT INTO `educationalbg` (`id`, `email`, `schoolCollege`, `graduateStudies`, `collegeCourse`, `graduateCourse`, `collegeFrom`, `collegeTo`, `graduateFrom`, `graduateTo`, `collegeHigh`, `graduateHigh`, `collegeYear`, `graduateYear`, `collegeScholar`, `graduateScholar`, `elemSchool`, `secSchool`, `vocSchool`, `elemEduc`, `secEduc`, `vocEduc`, `elemFrom`, `secFrom`, `vocFrom`, `elemTo`, `secTo`, `vocTo`, `elemHighLvl`, `secHighLvl`, `vocHighLvl`, `elemGraduate`, `secGraduate`, `vocGraduate`, `elemScholar`, `secScholar`, `vocScholar`) VALUES
-(1, 'Edithad.baesa@deped.gov.ph', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''),
+(1, 'Edithad.baesa@deped.gov.ph', 'Datamex College', 'N/A', 'BS Information Technology', 'N/A', '2018-03-16', '2022-07-06', '', '', 'Graduate', 'N/A', '2022', 'N/A', 'N/A', 'N/A', 'Silvestre Lazaro Elementary School', 'Sitero Francisco Memorial NHS', 'N/A', 'N/A', 'N/A', 'N/A', '2002-03-10', '2008-06-17', '2023-03-08', '2008-06-03', '2012-03-04', '2023-03-08', 'N/A', 'N/A', 'N/A', '2008', '2012', 'N/A', 'N/A', 'N/A', 'N/A'),
 (3, 'Gloriad.morenos@deped.gov.ph', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''),
 (4, 'Marialourdesb.viray@deped.gov.ph', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''),
 (5, 'Jeda.camposano@deped.gov.ph', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''),
@@ -200,9 +208,8 @@ CREATE TABLE `educationaldegree` (
 
 INSERT INTO `educationaldegree` (`id`, `email`, `lvl`, `nameSchool`, `education`, `periodFrom`, `periodTo`, `highLvl`, `year`, `scholar`) VALUES
 (32, 'Gloriad.morenos@deped.gov.ph', 'Post Degree', '', '', '', '', '', '', ''),
-(33, 'Gloriad.morenos@deped.gov.ph', 'Masters Degree', '', '', '', '', '', '', ''),
 (34, 'Gloriad.morenos@deped.gov.ph', 'Post Degree', '', '', '', '', '', '', ''),
-(36, 'Edithad.baesa@deped.gov.ph', 'Post Degree', '', '', '', '', '', '', '');
+(38, 'Marialourdesb.viray@deped.gov.ph', 'Post Degree', '', '', '', '', '', '', '');
 
 -- --------------------------------------------------------
 
@@ -247,7 +254,36 @@ CREATE TABLE `learning` (
 --
 
 INSERT INTO `learning` (`id`, `email`, `title`, `dateFrom`, `dateTo`, `hours`, `typeOfLd`, `conducted`, `pic`) VALUES
-(33, 'Edithad.baesa@deped.gov.ph', '', '', '', '2', 'Managerial', '', '');
+(44, 'Edithad.baesa@deped.gov.ph', '1', '2023-03-09', '2023-03-09', '2', 'Managerial', '213', ''),
+(46, 'Edithad.baesa@deped.gov.ph', '', '', '', '23', 'Technical', '', ''),
+(48, 'Gloriad.morenos@deped.gov.ph', 'fwaf1', '2023-03-13', '2023-03-13', '1', 'Managerial', '1', ''),
+(49, 'Norlitan.santos@deped.gov.ph', 're', '2023-03-24', '2023-03-13', '34', 'Technical', 'er', '');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `message`
+--
+
+CREATE TABLE `message` (
+  `id` int(11) NOT NULL,
+  `sender` varchar(250) NOT NULL,
+  `reciever` varchar(250) NOT NULL,
+  `message` varchar(500) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `message`
+--
+
+INSERT INTO `message` (`id`, `sender`, `reciever`, `message`) VALUES
+(1, 'Edithad.baesa@deped.gov.ph', 'admin@1', 'hi'),
+(2, 'Edithad.baesa@deped.gov.ph', 'admin@1', 'nice'),
+(3, 'Edithad.baesa@deped.gov.ph', 'admin@1', 'low'),
+(4, 'admin@1', 'Edithad.baesa@deped.gov.ph', 'from admin'),
+(5, 'Edithad.baesa@deped.gov.ph', 'admin@1', 'noice'),
+(6, 'admin@1', 'Edithad.baesa@deped.gov.ph', 'joke'),
+(7, 'admin@1', 'Norlitan.santos@deped.gov.ph', 'nice');
 
 -- --------------------------------------------------------
 
@@ -283,7 +319,7 @@ CREATE TABLE `profile` (
 --
 
 INSERT INTO `profile` (`id`, `name`, `bday`, `address`, `email`, `contactNo`, `sex`, `yearAsSchoolHead`, `duration`, `learnersPerf`, `teacherPerf`, `financialMng`, `complaints`, `picture`, `school`, `citizenship`, `civil`, `zipcode`, `employeeNo`, `placeBirth`) VALUES
-(26, 'Editha D. Baesa', '', '', 'Edithad.baesa@deped.gov.ph', '', 'Female', '', '', '', '', '', '', 'uploads/profile_pics/images (12) (1).jpeg', 'Elementary School', 'filipino', 'single', '', '', ''),
+(26, 'Editha D. Baesa', '1996-01-17', '1225 sta moncia subd ugong valenzuela city', 'Edithad.baesa@deped.gov.ph', '09396439742', 'Female', '6 years', '', '', '', '', '', 'uploads/profile_pics/images (12) (1).jpeg', 'Elementary School', 'filipino', 'single', '', '63-7463', 'Goa, Camarines Sur'),
 (27, 'Norlita N. Santos', '', '', 'Norlitan.santos@deped.gov.ph', '', 'Male', '', '', '', '', '', '', 'uploads/profile_pics/GitHub-Mark.png', 'Elementary School', '', '', '', '1231', ''),
 (28, 'Gloria D. Morenos', '', '', 'Gloriad.morenos@deped.gov.ph', '', 'Male', '', '', '', '', '', '', '', 'Elementary School', '', '', '', '', ''),
 (29, 'Maria Lourdes B. Viray', '', '', 'Marialourdesb.viray@deped.gov.ph', '', 'Female', '', '', '', '', '', '', '', 'Elementary School', '', '', '', '', ''),
@@ -344,7 +380,8 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `email`, `pass`, `role`, `school`, `picture`) VALUES
 (1, 'admin@1', 'admin', 'Admin', 'none', ''),
-(49, 'Edithad.baesa@deped.gov.ph', 'editha@2023', 'Client', '', '');
+(49, 'Edithad.baesa@deped.gov.ph', '123', 'Client', '', ''),
+(52, 'Gloriad.morenos@deped.gov.ph', '123', 'Client', '', '');
 
 -- --------------------------------------------------------
 
@@ -386,7 +423,7 @@ CREATE TABLE `work` (
 --
 
 INSERT INTO `work` (`id`, `email`, `dateFrom`, `dateTo`, `positionLvl`, `title`, `department`, `monthSalary`, `salary`, `statusApointment`, `govService`) VALUES
-(47, 'Edithad.baesa@deped.gov.ph', '', '', 'School Administrator', 'Head Teacher I', '', '', '', '', 'Yes');
+(51, 'Edithad.baesa@deped.gov.ph', '2022-02-13', '2024-11-13', 'School Administrator', 'Head Teacher I', '1', 'rrR', 'SG 1', 'Permanent', 'Yes');
 
 --
 -- Indexes for dumped tables
@@ -447,6 +484,12 @@ ALTER TABLE `learning`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `message`
+--
+ALTER TABLE `message`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `profile`
 --
 ALTER TABLE `profile`
@@ -490,13 +533,13 @@ ALTER TABLE `announcement`
 -- AUTO_INCREMENT for table `award`
 --
 ALTER TABLE `award`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
 
 --
 -- AUTO_INCREMENT for table `civil`
 --
 ALTER TABLE `civil`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
 
 --
 -- AUTO_INCREMENT for table `credential`
@@ -520,7 +563,7 @@ ALTER TABLE `educationalbg`
 -- AUTO_INCREMENT for table `educationaldegree`
 --
 ALTER TABLE `educationaldegree`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
 
 --
 -- AUTO_INCREMENT for table `equipment`
@@ -532,7 +575,13 @@ ALTER TABLE `equipment`
 -- AUTO_INCREMENT for table `learning`
 --
 ALTER TABLE `learning`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
+
+--
+-- AUTO_INCREMENT for table `message`
+--
+ALTER TABLE `message`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `profile`
@@ -550,7 +599,7 @@ ALTER TABLE `schools`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
 
 --
 -- AUTO_INCREMENT for table `voluntary`
@@ -562,7 +611,7 @@ ALTER TABLE `voluntary`
 -- AUTO_INCREMENT for table `work`
 --
 ALTER TABLE `work`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
