@@ -41,22 +41,9 @@
                             <!-- <td><?php echo $fetch['name'] ?></td>
                             <td><?php echo $fetch['contact_person'] ?></td> -->
                             <td>
-                                <?php
-                                    $school_head = $fetch['name'];
-                                    $getUnreadMsg = "SELECT * FROM `message` WHERE sender='$school_head' AND msgRead='unread'";
-                                    $lMsg = $con->query($getUnreadMsg);
 
-                                ?>
                                 <button class='btn btn-success' title="Send Message" data-bs-toggle="modal" data-bs-target="#modalMessage" value='<?php echo $fetch['email'] ?>' id='messageBtnView'><i class="fa-solid fa-envelope text-light"></i>
 
-                                    
-                                    <?php 
-
-                                        if($lMsg->num_rows){
-                                            echo $lMsg->num_rows;
-                                        }
-                                    
-                                    ?>     
                                                           
                                 </button>
                             </td>
