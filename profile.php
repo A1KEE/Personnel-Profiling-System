@@ -116,7 +116,7 @@
                     <div class="profile-img">
                         <!-- <img src="https://cdn.pixabay.com/photo/2016/08/31/11/54/icon-1633249_960_720.png" alt=""> -->
                         <?php if(empty($info['picture'])){ ?>
-                            <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/296344997_586548009673064_9187631585299920607_n.jpg?stp=dst-jpg_p206x206&_nc_cat=108&ccb=1-7&_nc_sid=aee45a&_nc_eui2=AeHAgqD-NN46txOuxTTZ9IBUQMjAV9imIFtAyMBX2KYgW2E6OeEFZVbu6up4jl5fr40qqR8tG-V5VuAQV77jJDE7&_nc_ohc=i72A9GXT7osAX-Gz46l&_nc_ad=z-m&_nc_cid=0&_nc_ht=scontent.xx&oh=03_AdQ2Xiv7KMAW3d4w7QlCA4bu8yhfcigynEHna_EBuvPljw&oe=64262D58" alt="" />
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Default_pfp.svg/1200px-Default_pfp.svg.png" alt="" />
                         <?php }else{ ?>
                             <img src="<?php echo $info['picture'] ?>" alt="" />
                         <?php } ?>

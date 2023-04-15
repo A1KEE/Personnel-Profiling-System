@@ -28,20 +28,21 @@
             $fetch = $lMessage->fetch_assoc();
         ?> -->
         <h6><?php echo $user ?></h6>
-         <?php if($_SESSION['status'] == 'admin'){ ?>
+         <?php if($_SESSION['status'] == 'Admin'){ ?>
+            <h1>admin</h1>
             <?php if($list->num_rows){ ?>
                 <?php do{ ?>
                     <?php if($fetch['sender'] == "admin@1"){ ?>
-                            <div class='d-flex justify-content-start' >
+                            <div class='d-flex justify-content-end' >
                                 <div>                                                       
-                                    <div title='<?php echo $fetch['date'] ?> <?php echo $fetch['time'] ?>' class='pt-3 px-2 me-2 text-light' style='word-wrap:break-word; width:150px; background-color:#A3A3A3; margin: 10px 0; padding: 10px; border-radius:5px; filter: drop-shadow(5px 3px 1px #A3A3A3);'><?php echo $fetch['message'] ?></div>
+                                    <div title='<?php echo $fetch['date'] ?> <?php echo $fetch['time'] ?>' class='pt-3 px-2 me-2 text-light' style='word-wrap:break-word; width:150px; background-color:#1e90ff ; margin: 10px 0; padding: 10px; border-radius:5px; filter: drop-shadow(5px 3px 1px #A3A3A3);'><?php echo $fetch['message'] ?></div>
                                     <!-- <p><?php echo $fetch['date'] ?> <?php echo $fetch['time'] ?></p> -->
                                 </div>
                             </div>
                         <?php }else{ ?>
-                            <div class='d-flex justify-content-end'>
+                            <div class='d-flex justify-content-start'>
                                 <div>                                
-                                    <div title='<?php echo $fetch['date'] ?> <?php echo $fetch['time'] ?>' class='pt-3 px-2 me-2 text-light' style='word-wrap:break-word; width:150px; background-color:#1e90ff; margin: 10px 0; padding: 10px; border-radius:5px; filter: drop-shadow(5px 3px 1px #A3A3A3);'>
+                                    <div title='<?php echo $fetch['date'] ?> <?php echo $fetch['time'] ?>' class='pt-3 px-2 me-2 text-light' style='word-wrap:break-word; width:150px; background-color:#A3A3A3; margin: 10px 0; padding: 10px; border-radius:5px; filter: drop-shadow(5px 3px 1px #A3A3A3);'>
                                     <?php echo $fetch['message'] ?></div>
                                     <!-- <p><?php echo $fetch['date'] ?> <?php echo $fetch['time'] ?></p> -->
                                 </div>
@@ -54,6 +55,7 @@
             <?php } ?>
          <?php }else{?>
             <?php if($list->num_rows){ ?>
+                <h1>client</h1>
                 <?php do{ ?>
                     <?php if($fetch['sender'] == $user){ ?>
                             <div class='d-flex justify-content-end' >
@@ -78,6 +80,7 @@
             <?php } ?>
          <?php }?>
     </div>
+
 
     <div class='d-flex align-items-center'>
         <textarea class='pt-1 px-2 me-2' id="inputMessage" style='border-radius:15px ;width: 90%; resize: none; outline: none' placeholder='Type New Message...'></textarea>

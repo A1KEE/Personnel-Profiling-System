@@ -1310,7 +1310,7 @@
 
 <!-- Modal Inbox-->
 <div class="modal fade" id="modalInbox" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
         <h1 class="modal-title fs-5" id="exampleModalLabel">Inbox</h1>
@@ -1319,6 +1319,10 @@
       <div class="modal-body" id='modalInboxBody'>
         <!-- Message body -->
       </div>
+        <!-- Date -->
+        <input type="hidden" id='msgDate'>
+        <!-- Time -->
+        <input type="hidden" id='msgTime'>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
@@ -3372,17 +3376,39 @@
                 })
             })
 
+             // Get date and time for message
+
+             const month = ["January","March","April","May","June","July","August","September","October","November","December"]
+            
+            const inputDate = document.querySelector("#msgDate");
+            const inputTime = document.querySelector("#msgTime");
+    
+            
+            setInterval(() => {
+                const date = new Date();
+                
+                inputDate.value = `${month[date.getMonth() - 1]} ${date.getDate()}, ${date.getFullYear()}`;
+            
+                inputTime.value = `${date.getHours()} : ${date.getMinutes()}`;
+                
+            }, 1000);
+
+
             // Send message btn
             $("#modalInboxBody").on("click","#sendMsgBtn",function(){
                 const msg = $("#inputMessage").val()
                 const sender = $("#senderEmailMsg").val()
+                const date = $("#msgDate").val()
+                const time = $("#msgTime").val()
                 
                 $.ajax({
                     url: "message/sendMsg.php",
                     method: "post",
                     data:{
                         msg : msg,
-                        sender : sender
+                        sender : sender,
+                        date : date,
+                        time : time
                     },
                     success(){
                         // $("#modalInboxBody").html(e)

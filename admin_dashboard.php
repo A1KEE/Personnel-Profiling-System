@@ -1967,7 +1967,7 @@
 
 <!-- Modal message -->
 <div class="modal fade" id="modalMessage" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
         <h1 class="modal-title fs-5" id="exampleModalLabel">Message</h1>
@@ -1977,6 +1977,10 @@
         <!-- message body -->
       </div>
       <div class="modal-footer">
+          <!-- Date -->
+            <input type="hidden" id='msgDate'>
+        <!-- Time -->
+            <input type="hidden" id='msgTime'>
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
       </div>
@@ -4700,17 +4704,42 @@
                 })
             })
 
+
+             // Get date and time for message
+
+            const month = ["January","March","April","May","June","July","August","September","October","November","December"]
+            
+            const inputDate = document.querySelector("#msgDate");
+            const inputTime = document.querySelector("#msgTime");
+    
+            
+            setInterval(() => {
+                const date = new Date();
+                
+                inputDate.value = `${month[date.getMonth() - 1]} ${date.getDate()}, ${date.getFullYear()}`;
+            
+                inputTime.value = `${date.getHours()} : ${date.getMinutes()}`;
+                
+            }, 1000);
+
             // Send message db
             $("#modalMessageBody").on("click","#sendMsgBtn",function(){
                 const msg = $("#inputMessage").val()
                 const reciever = $("#senderEmailMsg").val()
+                const date = $("#msgDate").val()
+                const time = $("#msgTime").val()
+
+                // console.log(date)
+                // console.log(time)
                 
                 $.ajax({
                     url: "message/sendMsgAdmin.php",
                     method: "post",
                     data:{
                         msg : msg,
-                        reciever : reciever
+                        reciever : reciever,
+                        date : date,
+                        time : time
                     },
                     success(){
 
@@ -4727,6 +4756,9 @@
                     }
                 })
             })
+
+           
+
 
         })
 
