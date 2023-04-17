@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.1.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 04, 2023 at 07:29 AM
--- Server version: 10.4.24-MariaDB
--- PHP Version: 8.1.6
+-- Generation Time: Apr 15, 2023 at 11:58 AM
+-- Server version: 10.4.21-MariaDB
+-- PHP Version: 8.0.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -269,21 +269,10 @@ CREATE TABLE `message` (
   `id` int(11) NOT NULL,
   `sender` varchar(250) NOT NULL,
   `reciever` varchar(250) NOT NULL,
-  `message` varchar(500) NOT NULL
+  `message` varchar(500) NOT NULL,
+  `date` varchar(250) NOT NULL,
+  `time` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
---
--- Dumping data for table `message`
---
-
-INSERT INTO `message` (`id`, `sender`, `reciever`, `message`) VALUES
-(1, 'Edithad.baesa@deped.gov.ph', 'admin@1', 'hi'),
-(2, 'Edithad.baesa@deped.gov.ph', 'admin@1', 'nice'),
-(3, 'Edithad.baesa@deped.gov.ph', 'admin@1', 'low'),
-(4, 'admin@1', 'Edithad.baesa@deped.gov.ph', 'from admin'),
-(5, 'Edithad.baesa@deped.gov.ph', 'admin@1', 'noice'),
-(6, 'admin@1', 'Edithad.baesa@deped.gov.ph', 'joke'),
-(7, 'admin@1', 'Norlitan.santos@deped.gov.ph', 'nice');
 
 -- --------------------------------------------------------
 
@@ -320,7 +309,7 @@ CREATE TABLE `profile` (
 
 INSERT INTO `profile` (`id`, `name`, `bday`, `address`, `email`, `contactNo`, `sex`, `yearAsSchoolHead`, `duration`, `learnersPerf`, `teacherPerf`, `financialMng`, `complaints`, `picture`, `school`, `citizenship`, `civil`, `zipcode`, `employeeNo`, `placeBirth`) VALUES
 (26, 'Editha D. Baesa', '1996-01-17', '1225 sta moncia subd ugong valenzuela city', 'Edithad.baesa@deped.gov.ph', '09396439742', 'Female', '6 years', '', '', '', '', '', 'uploads/profile_pics/images (12) (1).jpeg', 'Elementary School', 'filipino', 'single', '', '63-7463', 'Goa, Camarines Sur'),
-(27, 'Norlita N. Santos', '', '', 'Norlitan.santos@deped.gov.ph', '', 'Male', '', '', '', '', '', '', 'uploads/profile_pics/GitHub-Mark.png', 'Elementary School', '', '', '', '1231', ''),
+(27, 'Norlita N. Santos', '', '', 'Norlitan.santos@deped.gov.ph', '', 'Male', '', '', '', '', '', '', '', 'Elementary School', '', '', '', '1231', ''),
 (28, 'Gloria D. Morenos', '', '', 'Gloriad.morenos@deped.gov.ph', '', 'Male', '', '', '', '', '', '', '', 'Elementary School', '', '', '', '', ''),
 (29, 'Maria Lourdes B. Viray', '', '', 'Marialourdesb.viray@deped.gov.ph', '', 'Female', '', '', '', '', '', '', '', 'Elementary School', '', '', '', '', ''),
 (30, 'Jed A. Camposano', '', '', 'Jeda.camposano@deped.gov.ph', '', 'Male', '', '', '', '', '', '', '', 'Elementary School', '', '', '', '', '');
@@ -581,7 +570,7 @@ ALTER TABLE `learning`
 -- AUTO_INCREMENT for table `message`
 --
 ALTER TABLE `message`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT for table `profile`

@@ -78,10 +78,10 @@
                         <img src="<?php echo $info['picture'] ?>" alt="" />
                     <?php } ?>
 
-                    <div class="file btn btn-lg btn-primary">
+                    <!-- <div class="file btn btn-lg btn-primary">
                         <i class="fa-solid fa-rotate me-2"></i>Change Photo
                         <div class="profile-button"><button class='btn text-light w-100'  value="<?php echo $info['id'] ?>">Upload here</button></div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
             <!-- <div class="divider"></div> -->
@@ -89,7 +89,7 @@
                 <div class="card-body">
                     <div class="input-group mb-3">
                         <span class="input-group-text" id="basic-addon1">Email</span>
-                        <input type="text" class="form-control" value='<?php echo $info['email'] ?>' id='profileInputAdminInfoEmail' aria-label="Username" aria-describedby="basic-addon1" >
+                        <input type="text" class="form-control" value='<?php echo $info['email'] ?>' id='profileInputAdminInfoEmail' aria-label="Username" aria-describedby="basic-addon1" disabled>
                     </div>
                     <div class="input-group mb-3">
                         <span class="input-group-text" id="basic-addon1">Password</span>
