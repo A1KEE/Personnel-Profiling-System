@@ -1294,7 +1294,7 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Change Password</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body" id='changePassModalUpdateBody'>
@@ -1362,6 +1362,7 @@
                 $('#navBtn3').removeClass('active');
                 $('#navBtn4').removeClass('active');
                 $('#navBtn5').removeClass('active');
+                $('#navBtn6').removeClass('active');
             })
             $('#profileLearningAndDevelopmentButton').click(function(){
                 // $('#dashBoardBody').load("profile.php");
@@ -1371,6 +1372,7 @@
                 $('#navBtn3').addClass('active');
                 $('#navBtn4').removeClass('active');
                 $('#navBtn5').removeClass('active');
+                $('#navBtn6').removeClass('active');
             })
             $('#profileAwardExpBtn').click(function(){
                 // $('#dashBoardBody').load("profile.php");
@@ -1380,6 +1382,7 @@
                 $('#navBtn3').removeClass('active');
                 $('#navBtn4').addClass('active');
                 $('#navBtn5').removeClass('active');
+                $('#navBtn6').removeClass('active');
             })
             $('#announcementBtn').click(function(){
                 // $('#dashBoardBody').load("profile.php");
@@ -1389,6 +1392,18 @@
                 $('#navBtn3').removeClass('active');
                 $('#navBtn4').removeClass('active');
                 $('#navBtn5').addClass('active');
+                $('#navBtn6').removeClass('active');
+            })
+
+            $('#modalInbox').click(function(){
+                // $('#dashBoardBody').load("profile.php");
+
+                $('#navBtn1').removeClass('active');
+                $('#navBtn2').removeClass('active');
+                $('#navBtn3').removeClass('active');
+                $('#navBtn4').removeClass('active');
+                $('#navBtn5').removeClass('active');
+                $('#navBtn6').addClass('active');
             })
 
             // ADD EQUIPMENT ON DB
@@ -1736,7 +1751,7 @@
             }else{(Swal.fire({
                     icon: 'warning',
                     title: 'Warning',
-                    text: 'Profile Updated Successfully'
+                    text: 'Please fill up all fields.'
                 }))}
             
             })
